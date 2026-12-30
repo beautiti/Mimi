@@ -1,0 +1,56 @@
+verify_answers.py
+sha256 data 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f
+
+[PASS] 0-ENGINE | |Delta| enumerated = 2,324,784 = C(37,6)
+[PASS] 0-ENGINE | implementation A == implementation B for all 328 data rows
+[PASS] 0-ENGINE | A and B agree on every 6-set of Delta (rank formula == brute-force position)
+
+[PASS] 1-CHI_D | chi_D accepts 328 of 328 data rows
+[PASS] 1-CHI_D | chi_D accepts 16,273,488 points of the space = 7*C(37,6)
+[PASS] 1-CHI_D | chi_D rejects (5,9,9,21,22,28,1)
+
+[PASS] 2-CONTINUE | row 328 = (5, 9, 12, 21, 22, 28, 1), z_A = 2,249,807, z_B = 2,249,807, claimed 2,249,807
+[PASS] 2-CONTINUE | row 329: z=2,249,808 -> A:(5, 9, 12, 21, 22, 28, 2) B:(5, 9, 12, 21, 22, 28, 2) claimed (5, 9, 12, 21, 22, 28, 2); chi_D=1
+[PASS] 2-CONTINUE | row 330: z=2,249,809 -> A:(5, 9, 12, 21, 22, 28, 3) B:(5, 9, 12, 21, 22, 28, 3) claimed (5, 9, 12, 21, 22, 28, 3); chi_D=1
+[PASS] 2-CONTINUE | row 331: z=2,249,810 -> A:(5, 9, 12, 21, 22, 28, 4) B:(5, 9, 12, 21, 22, 28, 4) claimed (5, 9, 12, 21, 22, 28, 4); chi_D=1
+[PASS] 2-CONTINUE | row 332: z=2,249,811 -> A:(5, 9, 12, 21, 22, 28, 5) B:(5, 9, 12, 21, 22, 28, 5) claimed (5, 9, 12, 21, 22, 28, 5); chi_D=1
+[PASS] 2-CONTINUE | row 333: z=2,249,812 -> A:(5, 9, 12, 21, 22, 28, 6) B:(5, 9, 12, 21, 22, 28, 6) claimed (5, 9, 12, 21, 22, 28, 6); chi_D=1
+[PASS] 2-CONTINUE | row 334: z=2,249,813 -> A:(5, 9, 12, 21, 22, 28, 7) B:(5, 9, 12, 21, 22, 28, 7) claimed (5, 9, 12, 21, 22, 28, 7); chi_D=1
+[PASS] 2-CONTINUE | row 335: z=2,249,814 -> A:(6, 9, 12, 21, 22, 28, 1) B:(6, 9, 12, 21, 22, 28, 1) claimed (6, 9, 12, 21, 22, 28, 1); chi_D=1
+[PASS] 2-CONTINUE | row 336: z=2,249,815 -> A:(6, 9, 12, 21, 22, 28, 2) B:(6, 9, 12, 21, 22, 28, 2) claimed (6, 9, 12, 21, 22, 28, 2); chi_D=1
+[PASS] 2-CONTINUE | row 337: z=2,249,816 -> A:(6, 9, 12, 21, 22, 28, 3) B:(6, 9, 12, 21, 22, 28, 3) claimed (6, 9, 12, 21, 22, 28, 3); chi_D=1
+[PASS] 2-CONTINUE | row 338: z=2,249,817 -> A:(6, 9, 12, 21, 22, 28, 4) B:(6, 9, 12, 21, 22, 28, 4) claimed (6, 9, 12, 21, 22, 28, 4); chi_D=1
+[PASS] 2-CONTINUE | row 339: z=2,249,818 -> A:(6, 9, 12, 21, 22, 28, 5) B:(6, 9, 12, 21, 22, 28, 5) claimed (6, 9, 12, 21, 22, 28, 5); chi_D=1
+[PASS] 2-CONTINUE | row 340: z=2,249,819 -> A:(6, 9, 12, 21, 22, 28, 6) B:(6, 9, 12, 21, 22, 28, 6) claimed (6, 9, 12, 21, 22, 28, 6); chi_D=1
+[PASS] 2-CONTINUE | row 341: z=2,249,820 -> A:(6, 9, 12, 21, 22, 28, 7) B:(6, 9, 12, 21, 22, 28, 7) claimed (6, 9, 12, 21, 22, 28, 7); chi_D=1
+[PASS] 2-CONTINUE | row 342: z=2,249,821 -> A:(7, 9, 12, 21, 22, 28, 1) B:(7, 9, 12, 21, 22, 28, 1) claimed (7, 9, 12, 21, 22, 28, 1); chi_D=1
+[PASS] 3-LOOP | loop "z += 1; decode(z)" from z(328) reproduces the table of answer 2 (14 rows)
+[PASS] 6-SORT | within-row sort Q<W<E<R<T<Y holds in 328 of 328 rows
+[PASS] 6-SORT | continuing in increasing z order from row 328 gives the table of answer 2
+
+[PASS] 4-SIEVE | c in A holds in 57 of 328 rows (claimed 57)
+[PASS] 4-SIEVE | D6 (c equals at most one of Q..Y) holds in 328 of 328 rows
+[PASS] 4-SIEVE | sum(slack(A)) over all rows = [31] (claimed always 31)
+[PASS] 4-SIEVE | sum(slack(A)) == 31 for every 6-set of Delta
+[PASS] 4-SIEVE | sum(gaps(A)) == 36 for every 6-set of Delta
+[PASS] 4-SIEVE | z increases in 156 of 327 transitions (claimed 156)
+[FAIL] 4-SIEVE | counter with sieve (c in A, c<=Y, sum gaps=36): passing #329 = (1, 2, 5, 7, 8, 9, 1) (claimed (1,2,3,4,7,10,1))
+[PASS] 4-SIEVE | counter with sum(slack)==36: no point passes (0 of 16,273,488)
+
+[PASS] 5-COUNTER | passing #329: z=329 -> (2, 4, 5, 6, 7, 9, 1) (claimed (2, 4, 5, 6, 7, 9, 1), z=329)
+[PASS] 5-COUNTER | passing #330: z=330 -> (2, 4, 5, 6, 7, 9, 2) (claimed (2, 4, 5, 6, 7, 9, 2), z=330)
+[PASS] 5-COUNTER | passing #331: z=331 -> (2, 4, 5, 6, 7, 9, 3) (claimed (2, 4, 5, 6, 7, 9, 3), z=331)
+[PASS] 5-COUNTER | passing #332: z=332 -> (2, 4, 5, 6, 7, 9, 4) (claimed (2, 4, 5, 6, 7, 9, 4), z=332)
+[PASS] 5-COUNTER | passing #333: z=333 -> (2, 4, 5, 6, 7, 9, 5) (claimed (2, 4, 5, 6, 7, 9, 5), z=333)
+[PASS] 5-COUNTER | passing #334: z=334 -> (2, 4, 5, 6, 7, 9, 6) (claimed (2, 4, 5, 6, 7, 9, 6), z=334)
+[PASS] 5-COUNTER | passing #335: z=335 -> (2, 4, 5, 6, 7, 9, 7) (claimed (2, 4, 5, 6, 7, 9, 7), z=335)
+[PASS] 5-COUNTER | passing #336: z=336 -> (3, 4, 5, 6, 7, 9, 1) (claimed (3, 4, 5, 6, 7, 9, 1), z=336)
+[PASS] 5-COUNTER | passing #337: z=337 -> (3, 4, 5, 6, 7, 9, 2) (claimed (3, 4, 5, 6, 7, 9, 2), z=337)
+[PASS] 5-COUNTER | passing #338: z=338 -> (3, 4, 5, 6, 7, 9, 3) (claimed (3, 4, 5, 6, 7, 9, 3), z=338)
+[PASS] 5-COUNTER | passing #339: z=339 -> (3, 4, 5, 6, 7, 9, 4) (claimed (3, 4, 5, 6, 7, 9, 4), z=339)
+[PASS] 5-COUNTER | passing #340: z=340 -> (3, 4, 5, 6, 7, 9, 5) (claimed (3, 4, 5, 6, 7, 9, 5), z=340)
+[PASS] 5-COUNTER | passing #341: z=341 -> (3, 4, 5, 6, 7, 9, 6) (claimed (3, 4, 5, 6, 7, 9, 6), z=341)
+[PASS] 5-COUNTER | passing #342: z=342 -> (3, 4, 5, 6, 7, 9, 7) (claimed (3, 4, 5, 6, 7, 9, 7), z=342)
+[PASS] 5-COUNTER | the gate rejects exactly 1 point(s) of the space: [(1, 2, 3, 4, 5, 6, 7)]
+
+TOTAL: 47 checks, 46 PASS, 1 FAIL.

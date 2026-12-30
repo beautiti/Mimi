@@ -1,0 +1,80 @@
++ cd /home/user/Mimi/Tryy
++ export PYTHONDONTWRITEBYTECODE=1 TZ=UTC
++ PYTHONDONTWRITEBYTECODE=1
++ TZ=UTC
++ M=/home/user/mor
++ date -u +%FT%TZ
+2026-12-30T22:27:18Z
++ python3 --version
+Python 3.13.18
++ git -C /home/user/mor rev-parse origin/Kim
+f21596295e4a2640e06ada95c2a878c0f7c37424
++ git -C /home/user/mor ls-tree origin/Kim analysis_scripts/verify_answers.py analysis_scripts/raw/jspreadsheet.xlsx analysis_scripts/stage2_formal/stage2_colex_formal.csv analysis_scripts/uploads/d20451ca-table7_sorted.csv
+100644 blob cd3e22b4e72c5bf6d070eea1030786a122d5293d	analysis_scripts/raw/jspreadsheet.xlsx
+100644 blob 0f178b7a6f6a11b8551c9da911ec0a8b782aac15	analysis_scripts/stage2_formal/stage2_colex_formal.csv
+100644 blob 4ba5fca84d0cc1c76fb67729d47b6e4f9850e6fd	analysis_scripts/uploads/d20451ca-table7_sorted.csv
+100644 blob 16fb0444e8b34e470ef92b6449ce3f2ae80412d1	analysis_scripts/verify_answers.py
++ git -C /home/user/mor show origin/Kim:analysis_scripts/verify_answers.py
++ git -C /home/user/mor show origin/Kim:analysis_scripts/raw/jspreadsheet.xlsx
++ git -C /home/user/mor show origin/Kim:analysis_scripts/stage2_formal/stage2_colex_formal.csv
++ git -C /home/user/mor show origin/Kim:analysis_scripts/uploads/d20451ca-table7_sorted.csv
++ sha256sum verify_answers.py input/jspreadsheet.xlsx input/stage2_colex_formal.csv input/table7_sorted.csv
+8dafdf50d97532057feae490fcf987746b2a3a8ae9def932f039352865966f6d  verify_answers.py
+92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a  input/jspreadsheet.xlsx
+fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e  input/stage2_colex_formal.csv
+0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f  input/table7_sorted.csv
++ python3 -I -W ignore -c '
+import openpyxl,csv
+raw=[r[:9] for r in openpyxl.load_workbook("input/jspreadsheet.xlsx",read_only=True).active.iter_rows(min_row=2,values_only=True)]
+seg=list(csv.DictReader(open("input/stage2_colex_formal.csv")))[::-1]
+assert len(raw)==len(seg)==4558
+F={}
+for a,b in zip(raw,seg):
+    v=[int(x) for x in a[2:9]]
+    assert int(a[0])==int(b["id"]) and v==[int(b[k]) for k in ("Q","W","E","R","T","y","Abc")]
+    for n in (b["segment"],"ALL"): F.setdefault(n,[]).append(v)
+for n,rows in F.items():
+    w=csv.writer(open("input/"+n+".csv","w",newline=""),lineterminator="\n"); w.writerow("Q W E R T Y ABC".split()); w.writerows(rows)
+    print(n,len(rows))
+'
+S11 1749
+ALL 4558
+S10 221
+S9 549
+S8 384
+S7 354
+S6 147
+S5 230
+S4 230
+S3 521
+S2 3
+S1 170
++ export -f run
++ declare -f run
+run () 
+{ 
+    python3 -I verify_answers.py input/$1.csv > output/$1.stdout.txt 2> output/$1.stderr.txt;
+    echo $? > output/$1.exitcode.txt
+}
++ printf '%s\n' table7_sorted S11 S10 ALL S1 S2 S3 S4 S5 S6 S7 S8 S9
++ xargs -P 4 '-I{}' bash -c 'run {}'
++ grep -H . output/ALL.exitcode.txt output/S1.exitcode.txt output/S10.exitcode.txt output/S11.exitcode.txt output/S2.exitcode.txt output/S3.exitcode.txt output/S4.exitcode.txt output/S5.exitcode.txt output/S6.exitcode.txt output/S7.exitcode.txt output/S8.exitcode.txt output/S9.exitcode.txt output/table7_sorted.exitcode.txt
+output/ALL.exitcode.txt:1
+output/S1.exitcode.txt:1
+output/S10.exitcode.txt:1
+output/S11.exitcode.txt:0
+output/S2.exitcode.txt:1
+output/S3.exitcode.txt:1
+output/S4.exitcode.txt:1
+output/S5.exitcode.txt:1
+output/S6.exitcode.txt:1
+output/S7.exitcode.txt:1
+output/S8.exitcode.txt:1
+output/S9.exitcode.txt:0
+output/table7_sorted.exitcode.txt:0
++ git -C /home/user/mor show origin/Kim:discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt
++ cmp - output/table7_sorted.stdout.txt
++ echo IDENTICAL_TO_GIT_LOG
+IDENTICAL_TO_GIT_LOG
++ date -u +%FT%TZ
+2026-12-30T22:28:34Z

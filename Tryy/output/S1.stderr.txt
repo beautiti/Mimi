@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/user/Mimi/Tryy/verify_answers.py", line 38, in <module>
+    check(S, 'implementation A == implementation B for all 328 data rows', all(zA(r) == zB(r) for r in ROWS))
+                                                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Mimi/Tryy/verify_answers.py", line 38, in <genexpr>
+    check(S, 'implementation A == implementation B for all 328 data rows', all(zA(r) == zB(r) for r in ROWS))
+                                                                                        ~~^^^
+  File "/home/user/Mimi/Tryy/verify_answers.py", line 30, in zB
+    def zB(row): return 7*POS[row[:6]] + row[6] - 1
+                          ~~~^^^^^^^^^
+KeyError: (14, 15, 16, 20, 26, 39)

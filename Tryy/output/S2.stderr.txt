@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/user/Mimi/Tryy/verify_answers.py", line 77, in <module>
+    up = sum(zA(ROWS[i+1]) > zA(ROWS[i]) for i in range(327))
+  File "/home/user/Mimi/Tryy/verify_answers.py", line 77, in <genexpr>
+    up = sum(zA(ROWS[i+1]) > zA(ROWS[i]) for i in range(327))
+                ~~~~^^^^^
+IndexError: list index out of range
