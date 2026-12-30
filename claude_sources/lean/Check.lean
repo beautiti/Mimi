@@ -21,14 +21,19 @@ run_cmd do
   for l in lines.qsort (· < ·) do logInfo l
   logInfo m!"AXIOM CHECK PASSED: {n} theorems, only propext, Classical.choice, Quot.sound"
 #print Asa.Str
+#print Asa.Str.Core
+#print Asa.Str.after
 #print Asa.Str.IsSystem
+#print Asa.Str.CoreAvoids
 #print Asa.Str.Avoids
 #check @Asa.Str.isSystem_iff_avoids
 #check @Asa.Str.feedback_iff_contains_cycle
 #check @Asa.forb_cycles
 #check @Asa.Str.feedback_of_many_arcs
 #check @Asa.Str.nonlinear_not_affine
-#check @Asa.Str.never_settles
+#check @Asa.Str.isSystem_everywhere
+#check @Asa.avoid_exact
+#check @Asa.feedback_not_avoid
 #check @Asa.Str.map_id
 #check @Asa.Str.map_comp
 #check @Asa.Str.isSystem_iso

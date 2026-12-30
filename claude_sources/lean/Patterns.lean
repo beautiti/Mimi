@@ -10,10 +10,10 @@ def Str.course (Y : Str I V M U) (p : (I → V) × M) (u : Nat → U) : Nat → 
   | t+1 => Y.step (Y.course p u t) (u t)
 /-- an attractor: the course reaches `v`, stays there, and returns to it after any small change -/
 def Str.Attractor (Y : Str I V M U) (v : I → V) (m : M) (u : U) :=
-  Y.step (v, m) u = (v, m) ∧ ∀ s, Y.adm s → Small v s → ∃ N, ∀ t, N ≤ t → Y.course (s, m) (fun _ => u) t = (v, m)
+  Y.step (v, m) u = (v, m) ∧ ∀ s, Y.adm s m → Small v s → ∃ N, ∀ t, N ≤ t → Y.course (s, m) (fun _ => u) t = (v, m)
 /-- sensitivity ("butterfly"): some small change keeps making a large difference, however late -/
 def Str.Sensitive (Y : Str I V M U) (p : (I → V) × M) (u : Nat → U) :=
-  ∃ s', Y.adm s' ∧ Small p.1 s' ∧ ∀ N, ∃ t, N ≤ t ∧ Large (Y.course p u t).1 (Y.course (s', p.2) u t).1
+  ∃ s', Y.adm s' p.2 ∧ Small p.1 s' ∧ ∀ N, ∃ t, N ≤ t ∧ Large (Y.course p u t).1 (Y.course (s', p.2) u t).1
 
 /-! patterns of a measured quantity `c` over time -/
 /-- linear on `[a,b]` (at least two steps), and broken right after: a temporary equilibrium that is violated later -/
@@ -25,12 +25,12 @@ def Steps (c : Nat → Int) := (∀ t, c t ≤ c (t+1)) ∧ (∀ T, ∃ t, T ≤
 /-- accelerates up to `k`, then slows down to a ceiling -/
 def SCurve (c : Nat → Int) := (∀ t, c t ≤ c (t+1)) ∧ Converging c ∧ ∃ k, 0 < k ∧ c 0 < c k ∧
   (∀ t, t < k → c (t+1) - c t ≤ c (t+2) - c (t+1)) ∧ ∀ t, k ≤ t → c (t+2) - c (t+1) ≤ c (t+1) - c t
-/-- hysteresis: `u` holds a state steadily; after a detour through `v`, `u` holds a different one -/
-def Str.Hysteresis (Y : Str I V M U) := ∃ s m u v, Y.adm s ∧ (Y.run (s, m) [u, u]).1 = (Y.run (s, m) [u]).1 ∧
-  (Y.run (s, m) [u, v, u]).1 ≠ (Y.run (s, m) [u]).1
-/-- bounded, never settling into a cycle, and sensitive: a non-simple attractor -/
-def Str.Chaotic (Y : Str I V M U) (p : (I → V) × M) (u : Nat → U) (q : (I → V) → Int) :=
-  (∃ B : Nat, ∀ t, (q (Y.course p u t).1).natAbs ≤ B) ∧ ¬ Cyclic (fun t => q (Y.course p u t).1) ∧ Y.Sensitive p u
+/-- hysteresis: `u` holds a state steadily; after a detour through another input `v`, `u` holds steadily a different one -/
+def Str.Hysteresis (Y : Str I V M U) := ∃ s m u v, Y.adm s m ∧ u ≠ v ∧ (Y.run (s, m) [u, u]).1 = (Y.run (s, m) [u]).1 ∧
+  (Y.run (s, m) [u, v, u, u]).1 = (Y.run (s, m) [u, v, u]).1 ∧ (Y.run (s, m) [u, v, u]).1 ≠ (Y.run (s, m) [u]).1
+/-- bounded, never settling into a cycle, and sensitive, under one constant input (so the irregularity is its own): a non-simple attractor -/
+def Str.Chaotic (Y : Str I V M U) (p : (I → V) × M) (u : U) (q : (I → V) → Int) :=
+  (∃ B : Nat, ∀ t, (q (Y.course p (fun _ => u) t).1).natAbs ≤ B) ∧ ¬ Cyclic (fun t => q (Y.course p (fun _ => u) t).1) ∧ Y.Sensitive p fun _ => u
 /-- the dominant pattern `P` holds on `[a,b)`, a secondary one `Q` replaces it on `[b,e)` -/
 def Replaces (P Q : Nat → Nat → Prop) (a b e : Nat) := a < b ∧ b < e ∧ P a b ∧ ¬ P a e ∧ Q b e ∧ ¬ Q a e
 
@@ -45,11 +45,11 @@ theorem not_diverging_of_cyclic {c} : Cyclic c → ¬ Diverging c := by
     | succ k ih => rw [Nat.succ_mul, ← Nat.add_assoc, h _ (by omega), ih]
   have q := hT (N + T*p) (Nat.le_trans (Nat.le_mul_of_pos_right T hp) (Nat.le_add_left _ _))
   rw [this] at q; exact Nat.lt_irrefl _ q
-theorem not_chaotic_of_converging (Y : Str I V M U) (p u q) (h : Converging fun t => q (Y.course p u t).1) : ¬ Y.Chaotic p u q :=
+theorem not_chaotic_of_converging (Y : Str I V M U) (p u q) (h : Converging fun t => q (Y.course p (fun _ => u) t).1) : ¬ Y.Chaotic p u q :=
   fun c => c.2.1 (cyclic_of_converging h)
-theorem history_of_hysteresis (Y : Str I V M U) (h : Y.Hysteresis) : ∃ s m w w' u, Y.adm s ∧
+theorem history_of_hysteresis (Y : Str I V M U) (h : Y.Hysteresis) : ∃ s m w w' u, Y.adm s m ∧
     (Y.run (s, m) (w ++ [u])).1 ≠ (Y.run (s, m) (w' ++ [u])).1 := by
-  obtain ⟨s, m, u, v, a, _, d⟩ := h; exact ⟨s, m, [u, v], [], u, a, d⟩
+  obtain ⟨s, m, u, v, a, _, _, _, d⟩ := h; exact ⟨s, m, [u, v], [], u, a, d⟩
 
 /-! coupling is a matter of degree: one structure is coupled at least as tightly as another when it has all its arcs -/
 def Tighter (R R' : I → I → Prop) := ∀ i j, R' i j → R i j
@@ -66,7 +66,7 @@ theorem secondOrder_mono {R R' : I → I → Prop} (h : Tighter R R') {i j k} : 
 theorem secondOrder_of_tight {R : I → I → Prop} (h : Tight R) {i j k : I} (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k) : SecondOrder R i j k :=
   ⟨ik, h _ _ ij, h _ _ jk⟩
 /-- redundancy: the failure of `i` can always be made good; a system cannot have it in every component -/
-def Str.Redundant (Y : Str I V M U) (i : I) := ∀ s m u, Y.adm s → Y.goal (Y.next s m u) → ∃ s', Y.Fail i s m u s' ∧ Y.goal s'
+def Str.Redundant (Y : Str I V M U) (i : I) := ∀ s m u, Y.adm s m → Y.goal (Y.next s m u) → ∃ s', Y.Fail i s m u s' ∧ Y.goal s'
 theorem Str.fragile_iff (Y : Str I V M U) : Y.Fragile ↔ ¬ ∀ i, Y.Redundant i :=
   ⟨fun ⟨i, s, m, u, a, g, n⟩ h => by obtain ⟨s', f, g'⟩ := h i s m u a g; exact n s' f g',
    fun h => Classical.byContradiction fun n => h fun i s m u a g =>

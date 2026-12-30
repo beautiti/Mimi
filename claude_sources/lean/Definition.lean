@@ -6,8 +6,8 @@ namespace Asa
 
 /-- A structure on the component set `I`: space; candidates, choice and memory; boundary; common goal. -/
 structure Str (I V M U : Type) where
-  /-- SPACE: admissible states -/
-  adm   : (I → V) → Prop
+  /-- SPACE: admissible situations (a state together with what is remembered) -/
+  adm   : (I → V) → M → Prop
   /-- LAW: which states may follow -/
   cand  : (I → V) → M → U → (I → V) → Prop
   /-- LAW: which candidate is chosen -/
@@ -20,8 +20,8 @@ structure Str (I V M U : Type) where
   init  : U → M
   /-- the common goal -/
   goal  : (I → V) → Prop
-  sel_cand : ∀ s m u, adm s → cand s m u (sel s m u)
-  cand_adm : ∀ s m u s', adm s → cand s m u s' → adm s'
+  sel_cand : ∀ s m u, adm s m → cand s (if reset u then init u else m) u (sel s (if reset u then init u else m) u)
+  closed   : ∀ s m u, adm s m → adm (sel s (if reset u then init u else m) u) (mem s (if reset u then init u else m) u)
 
 variable {I V M U : Type}
 inductive Path (R : I → I → Prop) : I → I → Prop
@@ -45,10 +45,13 @@ def step (p : (I → V) × M) (u : U) : (I → V) × M := (Y.next p.1 p.2 u, Y.m
 def run (p : (I → V) × M) : List U → (I → V) × M
   | [] => p
   | u :: w => run (Y.step p u) w
-theorem next_adm {s} (m u) (h : Y.adm s) : Y.adm (Y.next s m u) := Y.cand_adm _ _ _ _ h (Y.sel_cand _ _ _ h)
-theorem run_adm : ∀ w p, Y.adm p.1 → Y.adm (Y.run p w).1
+theorem run_adm : ∀ w p, Y.adm p.1 p.2 → Y.adm (Y.run p w).1 (Y.run p w).2
   | [], _, h => h
-  | _ :: w, _, h => run_adm w _ (Y.next_adm _ _ h)
+  | _ :: w, _, h => run_adm w _ (Y.closed _ _ _ h)
+theorem run_append (p) (w w' : List U) : Y.run p (w ++ w') = Y.run (Y.run p w) w' := by
+  induction w generalizing p with
+  | nil => rfl
+  | cons u w ih => exact ih _
 /-- a reset forgets everything: the past cannot be recovered through it -/
 theorem reset_forgets {u} (h : Y.reset u = true) (s m m') : Y.step (s, m) u = Y.step (s, m') u := by
   simp [step, next, live, h]
@@ -59,11 +62,11 @@ def Small (s s' : I → V) : Prop := ∃ i, s i ≠ s' i ∧ Off i s s'
 def Large (s s' : I → V) : Prop := ∃ i j, i ≠ j ∧ s i ≠ s' i ∧ s j ≠ s' j
 /-- a change of `i` alone changes `j` under input `u` -/
 def ArcAt (u : U) (i j : I) : Prop :=
-  i ≠ j ∧ ∃ s s' m, Y.adm s ∧ Y.adm s' ∧ Off i s s' ∧ Y.next s m u j ≠ Y.next s' m u j
+  i ≠ j ∧ ∃ s s' m, Y.adm s m ∧ Y.adm s' m ∧ Off i s s' ∧ Y.next s m u j ≠ Y.next s' m u j
 def Arc (i j : I) : Prop := ∃ u, Y.ArcAt u i j
 /-- the link `i → j` is active in the present situation `p` under `u` -/
 def LinkAt (p : (I → V) × M) (u : U) (i j : I) : Prop :=
-  i ≠ j ∧ ∃ s', Y.adm s' ∧ Off i p.1 s' ∧ Y.next p.1 p.2 u j ≠ Y.next s' p.2 u j
+  i ≠ j ∧ ∃ s', Y.adm s' p.2 ∧ Off i p.1 s' ∧ Y.next p.1 p.2 u j ≠ Y.next s' p.2 u j
 /-- component `i` failed: it stays at its old value -/
 def Fail (i : I) (s : I → V) (m : M) (u : U) (s' : I → V) : Prop := s' i = s i ∧ Off i s' (Y.next s m u)
 /-- a stable equilibrium: nothing that happens later moves the state -/
@@ -73,45 +76,45 @@ def Stable (p : (I → V) × M) : Prop := ∀ w, (Y.run p w).1 = p.1
 /-- "components related to each other" -/
 def Linked := (∃ i j : I, i ≠ j) ∧ ∀ i j, Conn Y.Arc i j
 /-- "for a common goal": reachable from everywhere -/
-def Purposeful := (∃ s, Y.adm s) ∧ ∀ s m, Y.adm s → ∃ w, Y.goal (Y.run (s, m) w).1
+def Purposeful := (∃ s m, Y.adm s m) ∧ ∀ s m, Y.adm s m → ∃ w, Y.goal (Y.run (s, m) w).1
 /-- "acting together": every component counts for the goal -/
-def Together := ∀ i, ∃ s s', Y.adm s ∧ Y.adm s' ∧ Off i s s' ∧ Y.goal s ∧ ¬ Y.goal s'
+def Together := ∀ i, ∃ s s' m m', Y.adm s m ∧ Y.adm s' m' ∧ Off i s s' ∧ Y.goal s ∧ ¬ Y.goal s'
 /-- "a whole greater than the sum of its parts" -/
-def Holistic := ∃ i s s' m u, Y.adm s ∧ Y.adm s' ∧ s i = s' i ∧ Y.next s m u i ≠ Y.next s' m u i
+def Holistic := ∃ i s s' m u, Y.adm s m ∧ Y.adm s' m ∧ s i = s' i ∧ Y.next s m u i ≠ Y.next s' m u i
 /-- "failure of one component may disrupt the whole" -/
-def Fragile := ∃ i s m u, Y.adm s ∧ Y.goal (Y.next s m u) ∧ ∀ s', Y.Fail i s m u s' → ¬ Y.goal s'
+def Fragile := ∃ i s m u, Y.adm s m ∧ Y.goal (Y.next s m u) ∧ ∀ s', Y.Fail i s m u s' → ¬ Y.goal s'
 /-- "circular paths a→b→c→a" -/
 def Feedback := ∃ i, Path Y.Arc i i
-/-- positive feedback: a change in a component on a loop comes back to it, larger ("affects a lot") -/
-def Positive := ∃ i s s' m w, Path Y.Arc i i ∧ Y.adm s ∧ Y.adm s' ∧ s i ≠ s' i ∧ Off i s s' ∧
-  (Y.run (s, m) w).1 i ≠ (Y.run (s', m) w).1 i ∧ Large (Y.run (s, m) w).1 (Y.run (s', m) w).1
+/-- a change made in `i` alone leaves `i` (after `w` it is only in the other components, the memory being the same) -/
+def Leaves (i : I) (s s' : I → V) (m : M) (w : List U) := Path Y.Arc i i ∧ Y.adm s m ∧ Y.adm s' m ∧ s i ≠ s' i ∧ Off i s s' ∧
+  (Y.run (s, m) w).2 = (Y.run (s', m) w).2 ∧ (Y.run (s, m) w).1 i = (Y.run (s', m) w).1 i ∧ (Y.run (s, m) w).1 ≠ (Y.run (s', m) w).1
+/-- positive feedback: the change goes round a loop, comes back to `i`, and is larger than it was ("affects a lot") -/
+def Positive := ∃ i s s' m w w', Y.Leaves i s s' m w ∧
+  (Y.run (s, m) (w ++ w')).1 i ≠ (Y.run (s', m) (w ++ w')).1 i ∧ Large (Y.run (s, m) (w ++ w')).1 (Y.run (s', m) (w ++ w')).1
 /-- "affects similarly" -/
-def Keeps := ∃ s s' m u, Y.adm s ∧ Y.adm s' ∧ Small s s' ∧ Small (Y.next s m u) (Y.next s' m u)
-/-- negative feedback: a change in a component on a loop is extinguished ("not at all") -/
-def Negative := ∃ i s s' m w, Path Y.Arc i i ∧ Y.adm s ∧ Y.adm s' ∧ s i ≠ s' i ∧ Off i s s' ∧
-  (Y.run (s, m) w).1 = (Y.run (s', m) w).1
+def Keeps := ∃ s s' m u, Y.adm s m ∧ Y.adm s' m ∧ Small s s' ∧ Small (Y.next s m u) (Y.next s' m u)
+/-- negative feedback: the change goes out from a component on a loop and is extinguished ("not at all") -/
+def Negative := ∃ i s s' m w w', Y.Leaves i s s' m w ∧ (Y.run (s, m) (w ++ w')).1 = (Y.run (s', m) (w ++ w')).1
 /-- "not linear": the same change of `i` moves `j` in one context and not in another -/
-def Nonlinear := ∃ i j s s' t t' m u, Y.adm s ∧ Y.adm s' ∧ Y.adm t ∧ Y.adm t' ∧ Off i s s' ∧ Off i t t' ∧
+def Nonlinear := ∃ i j s s' t t' m u, Y.adm s m ∧ Y.adm s' m ∧ Y.adm t m ∧ Y.adm t' m ∧ Off i s s' ∧ Off i t t' ∧
   s i = t i ∧ s' i = t' i ∧ Y.next s m u j ≠ Y.next s' m u j ∧ Y.next t m u j = Y.next t' m u j
 /-- "the same input gives different results according to the past": two pasts, same present state, same input -/
-def History := ∃ s m w w' u, Y.adm s ∧ (Y.run (s, m) w).1 = (Y.run (s, m) w').1 ∧
+def History := ∃ s m w w' u, Y.adm s m ∧ (Y.run (s, m) w).1 = (Y.run (s, m) w').1 ∧
   (Y.run (s, m) (w ++ [u])).1 ≠ (Y.run (s, m) (w' ++ [u])).1
-/-- "hard to control from outside": no input word dictates the state -/
-def Resists := ∀ w, ∃ s m s' m', Y.adm s ∧ Y.adm s' ∧ (Y.run (s, m) w).1 ≠ (Y.run (s', m') w).1
-/-- "links appear" in time -/
-def Appears := ∃ s m u w u' i j, Y.adm s ∧ ¬ Y.LinkAt (s, m) u i j ∧ Y.LinkAt (Y.run (s, m) (u :: w)) u' i j
-/-- "links vanish" in time -/
-def Vanishes := ∃ s m u w u' i j, Y.adm s ∧ Y.LinkAt (s, m) u i j ∧ ¬ Y.LinkAt (Y.run (s, m) (u :: w)) u' i j
+/-- "hard to control from outside": whoever does not know the past cannot dictate the state by any input word -/
+def Resists := ∀ w, ∃ s m s' m', Y.adm s m ∧ Y.adm s' m' ∧ (Y.run (s, m) w).1 ≠ (Y.run (s', m') w).1
+/-- "links appear" in time: under the very same input `u` -/
+def Appears := ∃ s m w u i j, Y.adm s m ∧ ¬ Y.LinkAt (s, m) u i j ∧ Y.LinkAt (Y.run (s, m) w) u i j
+/-- "links vanish" in time: under the very same input `u` -/
+def Vanishes := ∃ s m w u i j, Y.adm s m ∧ Y.LinkAt (s, m) u i j ∧ ¬ Y.LinkAt (Y.run (s, m) w) u i j
 /-- "emergence, not from the properties of the components": no component decides the goal -/
-def Emergent := ∀ i, ∃ s s', Y.adm s ∧ Y.adm s' ∧ s i = s' i ∧ Y.goal s ∧ ¬ Y.goal s'
+def Emergent := ∀ i, ∃ s s' m m', Y.adm s m ∧ Y.adm s' m' ∧ s i = s' i ∧ Y.goal s ∧ ¬ Y.goal s'
 /-- "... and not from external direction": no input word imposes the goal -/
-def Undirected := ∀ w, ∃ s m, Y.adm s ∧ ¬ Y.goal (Y.run (s, m) w).1
-/-- "almost never reaches a stable equilibrium": equilibria may exist, but one that is not there is never forced into one -/
-def Restless := (∃ s m, Y.adm s ∧ ¬ Y.Stable (s, m)) ∧
-  ∀ s m, Y.adm s → ¬ Y.Stable (s, m) → ∃ u, ¬ Y.Stable (Y.step (s, m) u)
-
-/-- **DEFINITION (positive form).** -/
-structure IsSystem : Prop where
+def Undirected := ∀ w, ∃ s m, Y.adm s m ∧ ¬ Y.goal (Y.run (s, m) w).1
+/-- "no stable equilibrium": a rest may last for a while (even for ever under one input), but never against every input -/
+def Restless := ∀ s m, Y.adm s m → ¬ Y.Stable (s, m)
+/-- The seventeen conditions, on the situations that `adm` admits. -/
+structure Core : Prop where
   linked : Y.Linked
   purposeful : Y.Purposeful
   together : Y.Together
@@ -130,31 +133,46 @@ structure IsSystem : Prop where
   undirected : Y.Undirected
   restless : Y.Restless
 
+/-- the part of the structure that can actually be met from `p` -/
+def after (p : (I → V) × M) : Str I V M U where
+  adm s m := ∃ w, Y.run p w = (s, m)
+  cand s m u s' := Y.cand s m u s' ∨ s' = Y.sel s m u
+  sel := Y.sel
+  mem := Y.mem
+  reset := Y.reset
+  init := Y.init
+  goal := Y.goal
+  sel_cand _ _ _ _ := .inr rfl
+  closed s m u := fun ⟨w, h⟩ => ⟨w ++ [u], by rw [run_append, h]; rfl⟩
+/-- **DEFINITION (positive form).** A system satisfies the conditions from every situation it can be in, using only what can
+be met from there: no condition may rest on a disconnected or a past regime. -/
+def IsSystem : Prop := (∃ s m, Y.adm s m) ∧ ∀ s m, Y.adm s m → (Y.after (s, m)).Core
+
 /-! ## B. Negative characterization: forbidden substructures -/
 def Cut (A : I → Prop) := (∃ i, A i) ∧ (∃ j, ¬ A j) ∧ ∀ i j, A i → ¬ A j → ¬ Y.Arc i j ∧ ¬ Y.Arc j i
 /-- a closed set of situations that never meets the goal -/
-def Trap (T : (I → V) × M → Prop) := (∃ s m, Y.adm s ∧ T (s, m)) ∧ ∀ p, T p → ¬ Y.goal p.1 ∧ ∀ u, T (Y.step p u)
+def Trap (T : (I → V) × M → Prop) := (∃ s m, Y.adm s m ∧ T (s, m)) ∧ ∀ p, T p → ¬ Y.goal p.1 ∧ ∀ u, T (Y.step p u)
 /-- a component the goal ignores -/
-def Idle (i : I) := ∀ s s', Y.adm s → Y.adm s' → Off i s s' → (Y.goal s ↔ Y.goal s')
+def Idle (i : I) := ∀ s s' m m', Y.adm s m → Y.adm s' m' → Off i s s' → (Y.goal s ↔ Y.goal s')
 /-- a separate law for every component -/
-def Split (f : I → V → M → U → V) := ∀ s m u i, Y.adm s → Y.next s m u i = f i (s i) m u
-def Replaceable := ∀ i s m u, Y.adm s → Y.goal (Y.next s m u) → ∃ s', Y.Fail i s m u s' ∧ Y.goal s'
+def Split (f : I → V → M → U → V) := ∀ s m u i, Y.adm s m → Y.next s m u i = f i (s i) m u
+def Replaceable := ∀ i s m u, Y.adm s m → Y.goal (Y.next s m u) → ∃ s', Y.Fail i s m u s' ∧ Y.goal s'
 /-- a ranking that every arc climbs -/
 def Ranking (r : I → Nat) := ∀ i j, Y.Arc i j → r i < r j
 /-- the effect of a change never depends on the context -/
-def ContextFree := ∀ i j s s' t t' m u, Y.adm s → Y.adm s' → Y.adm t → Y.adm t' → Off i s s' → Off i t t' →
+def ContextFree := ∀ i j s s' t t' m u, Y.adm s m → Y.adm s' m → Y.adm t m → Y.adm t' m → Off i s s' → Off i t t' →
   s i = t i → s' i = t' i → Y.next t m u j = Y.next t' m u j → Y.next s m u j = Y.next s' m u j
 /-- the present state already contains all that matters of the past -/
-def Memoryless := ∀ s m, Y.adm s → ∃ g : (I → V) → U → (I → V), ∀ w u, (Y.run (s, m) (w ++ [u])).1 = g (Y.run (s, m) w).1 u
+def Memoryless := ∀ s m, Y.adm s m → ∃ g : (I → V) → U → (I → V), ∀ w u, (Y.run (s, m) (w ++ [u])).1 = g (Y.run (s, m) w).1 u
 /-- an input word that dictates the state -/
-def Dictator (w : List U) := ∃ s₀, ∀ s m, Y.adm s → (Y.run (s, m) w).1 = s₀
-def Decider (i : I) (g : V → Prop) := ∀ s, Y.adm s → (Y.goal s ↔ g (s i))
-def Imposed (w : List U) := ∀ s m, Y.adm s → Y.goal (Y.run (s, m) w).1
-/-- a moving situation all of whose continuations are frozen -/
-def Freeze (p : (I → V) × M) := Y.adm p.1 ∧ ¬ Y.Stable p ∧ ∀ u, Y.Stable (Y.step p u)
+def Dictator (w : List U) := ∃ s₀, ∀ s m, Y.adm s m → (Y.run (s, m) w).1 = s₀
+def Decider (i : I) (g : V → Prop) := ∀ s m, Y.adm s m → (Y.goal s ↔ g (s i))
+def Imposed (w : List U) := ∀ s m, Y.adm s m → Y.goal (Y.run (s, m) w).1
+/-- an equilibrium that nothing can disturb -/
+def Frozen (p : (I → V) × M) := Y.adm p.1 p.2 ∧ Y.Stable p
 
-/-- **DEFINITION (negative form):** the structures that avoid the forbidden list. -/
-structure Avoids : Prop where
+/-- the forbidden list, on the situations that `adm` admits -/
+structure CoreAvoids : Prop where
   cut : ¬ ∃ A, Y.Cut A
   trap : ¬ ∃ T, Y.Trap T
   idle : ¬ ∃ i, Y.Idle i
@@ -171,8 +189,9 @@ structure Avoids : Prop where
   noVanishes : ¬ ¬ Y.Vanishes
   decider : ¬ ∃ i g, Y.Decider i g
   imposed : ¬ ∃ w, Y.Imposed w
-  frozen : ¬ ∀ s m, Y.adm s → Y.Stable (s, m)
-  freeze : ¬ ∃ p, Y.Freeze p
+  frozen : ¬ ∃ p, Y.Frozen p
+/-- **DEFINITION (negative form):** nowhere does the structure run into a forbidden one. -/
+def Avoids : Prop := (∃ s m, Y.adm s m) ∧ ∀ s m, Y.adm s m → (Y.after (s, m)).CoreAvoids
 
 theorem Off.symm {i : I} {s s' : I → V} (h : Off i s s') : Off i s' s := fun k hk => (h k hk).symm
 theorem linked_iff (h2 : ∃ i j : I, i ≠ j) : Y.Linked ↔ ¬ ∃ A, Y.Cut A := by
@@ -185,7 +204,7 @@ theorem linked_iff (h2 : ∃ i j : I, i ≠ j) : Y.Linked ↔ ¬ ∃ A, Y.Cut A 
     exact hj (this j (h i j))
   · intro h; refine ⟨h2, fun i j => Classical.byContradiction fun n => h ⟨Conn Y.Arc i, ⟨i, .refl i⟩, ⟨j, n⟩, ?_⟩⟩
     intro a b ha hb; exact ⟨fun e => hb (.step ha (.inl e)), fun e => hb (.step ha (.inr e))⟩
-theorem purposeful_iff (ha : ∃ s, Y.adm s) : Y.Purposeful ↔ ¬ ∃ T, Y.Trap T := by
+theorem purposeful_iff (ha : ∃ s m, Y.adm s m) : Y.Purposeful ↔ ¬ ∃ T, Y.Trap T := by
   constructor
   · rintro ⟨_, h⟩ ⟨T, ⟨s, m, a, t⟩, hc⟩
     have : ∀ w p, T p → ¬ Y.goal (Y.run p w).1 := by
@@ -197,18 +216,18 @@ theorem purposeful_iff (ha : ∃ s, Y.adm s) : Y.Purposeful ↔ ¬ ∃ T, Y.Trap
       h ⟨fun p => ¬ ∃ w, Y.goal (Y.run p w).1, ⟨s, m, a, n⟩, fun p n => ⟨fun g => n ⟨[], g⟩, fun u ⟨w, g⟩ => n ⟨u :: w, g⟩⟩⟩⟩
 theorem together_iff : Y.Together ↔ ¬ ∃ i, Y.Idle i := by
   constructor
-  · rintro h ⟨i, hi⟩; obtain ⟨s, s', a, a', o, g, n⟩ := h i; exact n ((hi s s' a a' o).1 g)
-  · intro h i; refine Classical.byContradiction fun n => h ⟨i, fun s s' a a' o => ⟨fun g => ?_, fun g => ?_⟩⟩
-    · exact Classical.byContradiction fun c => n ⟨s, s', a, a', o, g, c⟩
-    · exact Classical.byContradiction fun c => n ⟨s', s, a', a, o.symm, g, c⟩
+  · rintro h ⟨i, hi⟩; obtain ⟨s, s', m, m', a, a', o, g, n⟩ := h i; exact n ((hi s s' m m' a a' o).1 g)
+  · intro h i; refine Classical.byContradiction fun n => h ⟨i, fun s s' m m' a a' o => ⟨fun g => ?_, fun g => ?_⟩⟩
+    · exact Classical.byContradiction fun c => n ⟨s, s', m, m', a, a', o, g, c⟩
+    · exact Classical.byContradiction fun c => n ⟨s', s, m', m, a', a, o.symm, g, c⟩
 theorem holistic_iff [Nonempty V] : Y.Holistic ↔ ¬ ∃ f, Y.Split f := by
   constructor
   · rintro ⟨i, s, s', m, u, a, a', e, d⟩ ⟨f, hf⟩; exact d (by rw [hf s m u i a, hf s' m u i a', e])
   · intro h; refine Classical.byContradiction fun n => h ?_
     open Classical in
-    refine ⟨fun i v m u => if c : ∃ s, Y.adm s ∧ s i = v then Y.next (choose c) m u i else choice inferInstance, ?_⟩
+    refine ⟨fun i v m u => if c : ∃ s, Y.adm s m ∧ s i = v then Y.next (choose c) m u i else choice inferInstance, ?_⟩
     intro s m u i a
-    have c : ∃ s', Y.adm s' ∧ s' i = s i := ⟨s, a, rfl⟩
+    have c : ∃ s', Y.adm s' m ∧ s' i = s i := ⟨s, a, rfl⟩
     show _ = dite _ _ _; rw [dif_pos c]
     exact Classical.byContradiction fun d => n ⟨i, s, _, m, u, a, (Classical.choose_spec c).1, (Classical.choose_spec c).2.symm, d⟩
 theorem countP_lt {α} (p q : α → Bool) (l : List α) (h : ∀ a, p a = true → q a = true)
@@ -252,22 +271,21 @@ theorem history_iff [Nonempty V] : Y.History ↔ ¬ Y.Memoryless := by
     have c : ∃ w', (Y.run (s, m) w').1 = (Y.run (s, m) w).1 := ⟨w, rfl⟩
     show _ = dite _ _ _; rw [dif_pos c]
     exact Classical.byContradiction fun d => n ⟨s, m, w, _, u, a, (Classical.choose_spec c).symm, d⟩
-theorem resists_iff [Nonempty M] (ha : ∃ s, Y.adm s) : Y.Resists ↔ ¬ ∃ w, Y.Dictator w := by
+theorem resists_iff (ha : ∃ s m, Y.adm s m) : Y.Resists ↔ ¬ ∃ w, Y.Dictator w := by
   constructor
   · rintro h ⟨w, s₀, hw⟩; obtain ⟨s, m, s', m', a, a', d⟩ := h w; exact d (by rw [hw s m a, hw s' m' a'])
-  · intro h w; obtain ⟨s, a⟩ := ha
-    refine Classical.byContradiction fun n => h ⟨w, (Y.run (s, Classical.choice inferInstance) w).1, fun s' m' a' => ?_⟩
-    exact Classical.byContradiction fun d => n ⟨s', m', s, _, a', a, d⟩
+  · intro h w; obtain ⟨s, m, a⟩ := ha
+    refine Classical.byContradiction fun n => h ⟨w, (Y.run (s, m) w).1, fun s' m' a' => ?_⟩
+    exact Classical.byContradiction fun d => n ⟨s', m', s, m, a', a, d⟩
 theorem emergent_iff : Y.Emergent ↔ ¬ ∃ i g, Y.Decider i g := by
   constructor
-  · rintro h ⟨i, g, hg⟩; obtain ⟨s, s', a, a', e, p, q⟩ := h i
-    exact q ((hg s' a').2 (e ▸ (hg s a).1 p))
-  · intro h i; refine Classical.byContradiction fun n => h ⟨i, fun v => ∃ s, Y.adm s ∧ s i = v ∧ Y.goal s, fun s a => ?_⟩
-    exact ⟨fun g => ⟨s, a, rfl, g⟩, fun ⟨s', a', e, g⟩ => Classical.byContradiction fun q => n ⟨s', s, a', a, e, g, q⟩⟩
+  · rintro h ⟨i, g, hg⟩; obtain ⟨s, s', m, m', a, a', e, p, q⟩ := h i
+    exact q ((hg s' m' a').2 (e ▸ (hg s m a).1 p))
+  · intro h i; refine Classical.byContradiction fun n => h ⟨i, fun v => ∃ s m, Y.adm s m ∧ s i = v ∧ Y.goal s, fun s m a => ?_⟩
+    exact ⟨fun g => ⟨s, m, a, rfl, g⟩, fun ⟨s', m', a', e, g⟩ => Classical.byContradiction fun q => n ⟨s', s, m', m, a', a, e, g, q⟩⟩
 
-/-- **THEOREM 1: the positive and the negative form define the same family.** -/
-theorem isSystem_iff_avoids [Nonempty V] [Nonempty M] (L : List I) (hL : ∀ i, i ∈ L)
-    (h2 : ∃ i j : I, i ≠ j) (ha : ∃ s, Y.adm s) : Y.IsSystem ↔ Y.Avoids := by
+theorem core_iff [Nonempty V] (L : List I) (hL : ∀ i, i ∈ L)
+    (h2 : ∃ i j : I, i ≠ j) (ha : ∃ s m, Y.adm s m) : Y.Core ↔ Y.CoreAvoids := by
   constructor
   · intro h; exact {
       cut := (Y.linked_iff h2).1 h.linked
@@ -287,8 +305,7 @@ theorem isSystem_iff_avoids [Nonempty V] [Nonempty M] (L : List I) (hL : ∀ i, 
       noVanishes := fun n => n h.vanishes
       decider := Y.emergent_iff.1 h.emergent
       imposed := fun ⟨w, i⟩ => by obtain ⟨s, m, a, n⟩ := h.undirected w; exact n (i s m a)
-      frozen := fun f => by obtain ⟨s, m, a, n⟩ := h.restless.1; exact n (f s m a)
-      freeze := fun ⟨p, a, n, f⟩ => by obtain ⟨u, k⟩ := h.restless.2 p.1 p.2 a n; exact k (f u) }
+      frozen := fun ⟨p, a, f⟩ => h.restless p.1 p.2 a f }
   · intro h; exact {
       linked := (Y.linked_iff h2).2 h.cut
       purposeful := (Y.purposeful_iff ha).2 h.trap
@@ -308,15 +325,17 @@ theorem isSystem_iff_avoids [Nonempty V] [Nonempty M] (L : List I) (hL : ∀ i, 
       emergent := Y.emergent_iff.2 h.decider
       undirected := fun w => Classical.byContradiction fun n => h.imposed ⟨w, fun s m a =>
         Classical.byContradiction fun g => n ⟨s, m, a, g⟩⟩
-      restless := ⟨Classical.byContradiction fun n => h.frozen fun s m a => Classical.byContradiction fun c => n ⟨s, m, a, c⟩,
-        fun s m a k => Classical.byContradiction fun n => h.freeze ⟨(s, m), a, k, fun u =>
-          Classical.byContradiction fun c => n ⟨u, c⟩⟩⟩ }
+      restless := fun s m a k => h.frozen ⟨(s, m), a, k⟩ }
+/-- **THEOREM 1: the positive and the negative form define the same family.** -/
+theorem isSystem_iff_avoids [Nonempty V] (L : List I) (hL : ∀ i, i ∈ L) (h2 : ∃ i j : I, i ≠ j) : Y.IsSystem ↔ Y.Avoids :=
+  and_congr_right fun _ => forall_congr' fun s => forall_congr' fun m => forall_congr' fun _ =>
+    (Y.after (s, m)).core_iff L hL h2 ⟨s, m, [], rfl⟩
 
 /-! ### What the clauses give -/
 /-- an additive (affine) law, over any cancellative operation and any injective coding of the values, is context-free -/
 def Affine := ∃ (G : Type) (add : G → G → G) (d : V → G), (∀ a b c, add a c = add b c → a = b) ∧ (∀ a b c, add c a = add c b → a = b) ∧
   (∀ a b, d a = d b → a = b) ∧ ∀ i j m u, ∃ (a : V → G) (b : (I → V) → G), (∀ s s', Off i s s' → b s = b s') ∧
-    ∀ s, Y.adm s → d (Y.next s m u j) = add (a (s i)) (b s)
+    ∀ s, Y.adm s m → d (Y.next s m u j) = add (a (s i)) (b s)
 theorem nonlinear_not_affine (h : Y.Nonlinear) : ¬ Y.Affine := by
   rintro ⟨G, add, d, c1, _, inj, H⟩
   obtain ⟨i, j, s, s', t, t', m, u, a, b, c, e, o, o', q, q', x, y⟩ := h
@@ -332,29 +351,55 @@ theorem holistic_of_linked (h : Y.Linked) : Y.Holistic := by
   rcases this j (c i j) with e | ⟨a, b, u, ab, s, s', m, x, x', o, d⟩
   · exact absurd e.symm n
   · exact ⟨b, s, s', m, u, x, x', o b (Ne.symm ab), d⟩
-theorem feedback_of_positive : Y.Positive → Y.Feedback := fun ⟨i, _, _, _, _, p, _⟩ => ⟨i, p⟩
+theorem feedback_of_positive : Y.Positive → Y.Feedback := fun ⟨i, _, _, _, _, _, p, _⟩ => ⟨i, p.1⟩
 theorem emergent_of_together (h2 : ∀ i : I, ∃ j, j ≠ i) (h : Y.Together) : Y.Emergent := fun i => by
-  obtain ⟨j, n⟩ := h2 i; obtain ⟨s, s', a, a', o, g, g'⟩ := h j; exact ⟨s, s', a, a', o i (Ne.symm n), g, g'⟩
-/-- a system can keep away from equilibrium for as long as one likes -/
-theorem never_settles (h : Y.Restless) : ∃ s m, Y.adm s ∧ ∀ n, ∃ w, w.length = n ∧ ¬ Y.Stable (Y.run (s, m) w) := by
-  obtain ⟨⟨s, m, a, k⟩, h⟩ := h
-  have : ∀ n s m, Y.adm s → ¬ Y.Stable (s, m) → ∃ w, w.length = n ∧ ¬ Y.Stable (Y.run (s, m) w) := by
-    intro n; induction n with
-    | zero => exact fun s m _ k => ⟨[], rfl, k⟩
-    | succ n ih =>
-        intro s m a k; obtain ⟨u, k⟩ := h s m a k; obtain ⟨w, l, k⟩ := ih _ _ (Y.next_adm m u a) k
-        exact ⟨u :: w, by rw [List.length_cons, l], k⟩
-  exact ⟨s, m, a, fun n => this n s m a k⟩
+  obtain ⟨j, n⟩ := h2 i; obtain ⟨s, s', m, m', a, a', o, g, g'⟩ := h j; exact ⟨s, s', m, m', a, a', o i (Ne.symm n), g, g'⟩
+/-- a system is a system wherever it has got to: no part of it is an empty shell -/
+theorem isSystem_everywhere (h : Y.IsSystem) {s m} (a : Y.adm s m) (w) : (Y.after (Y.run (s, m) w)).Core :=
+  h.2 _ _ (Y.run_adm w (s, m) a)
+/-- where every situation can be met from every other, the conditions need checking only once -/
+theorem isSystem_of_core (hc : ∀ p q : (I → V) × M, Y.adm p.1 p.2 → Y.adm q.1 q.2 → ∃ w, Y.run p w = q)
+    (hcand : ∀ s m u, Y.cand s m u (Y.sel s m u)) (h : Y.Core) : Y.IsSystem := by
+  refine ⟨h.purposeful.1, fun s m a => ?_⟩
+  have : Y.after (s, m) = Y := by
+    obtain ⟨A, C, S, R, z, n, g, h1, h2⟩ := Y
+    have e1 : (after ⟨A, C, S, R, z, n, g, h1, h2⟩ (s, m)).adm = A := by
+      funext s' m'; exact propext ⟨fun ⟨w, e⟩ => by have := run_adm _ w (s, m) a; rw [e] at this; exact this, fun a' => hc (s, m) (s', m') a a'⟩
+    have e2 : (after ⟨A, C, S, R, z, n, g, h1, h2⟩ (s, m)).cand = C := by
+      funext s m u s'; exact propext ⟨fun e => e.elim id fun e => e ▸ hcand s m u, .inl⟩
+    unfold after at e1 e2 ⊢; simp only at e1 e2; simp only [e1, e2]
+  rw [this]; exact h
 end Str
 
 /-! ## C. Avoid(m, F) and forb(m, F) -/
 /-- `R` contains a copy of the network `P`: an injective map of its points that carries arcs to arcs -/
 def Contains {A : Type} (P : A → A → Prop) (R : I → I → Prop) := ∃ f : A → I, (∀ a b, f a = f b → a = b) ∧ ∀ a b, P a b → R (f a) (f b)
+/-- **Avoid(I, F)**: the networks on `I` that contain no member of the family `F` -/
+def Avoid (F : ∀ k, (Fin k → Fin k → Prop) → Prop) (R : I → I → Prop) := ∀ k P, F k P → ¬ Contains P R
+theorem Contains.trans {A B C : Type} {P : A → A → Prop} {Q : B → B → Prop} {R : C → C → Prop} : Contains P Q → Contains Q R → Contains P R :=
+  fun ⟨f, fi, fh⟩ ⟨g, gi, gh⟩ => ⟨fun a => g (f a), fun _ _ e => fi _ _ (gi _ _ e), fun _ _ e => gh _ _ (fh _ _ e)⟩
+/-- every Avoid-family is closed under substructures -/
+theorem Avoid.sub {F} {A : Type} {Q : A → A → Prop} {R : I → I → Prop} (h : Avoid F R) (c : Contains Q R) : Avoid F Q :=
+  fun k P f d => h k P f (d.trans c)
+/-- **and conversely: every family closed under substructures is an Avoid-family** (F = the networks outside it) -/
+theorem avoid_exact (C : ∀ k, (Fin k → Fin k → Prop) → Prop) (h : ∀ k l P Q, Contains P Q → C l Q → C k P) (k) (R : Fin k → Fin k → Prop) :
+    C k R ↔ Avoid (fun l P => ¬ C l P) R :=
+  ⟨fun c _ _ n d => n (h _ _ _ _ d c), fun a => Classical.byContradiction fun n => a k R n ⟨fun x => x, fun _ _ e => e, fun _ _ e => e⟩⟩
+/-- having feedback is NOT an Avoid-family: what is avoided exactly is the absence of feedback -/
+theorem feedback_not_avoid : ¬ ∃ F, ∀ k (R : Fin k → Fin k → Prop), (∃ i, Path R i i) ↔ Avoid F R := by
+  rintro ⟨F, h⟩
+  have a := (h 1 (fun _ _ => True)).1 ⟨0, .one trivial⟩
+  obtain ⟨i, p⟩ := (h 1 (fun _ _ => False)).2 (a.sub ⟨fun x => x, fun _ _ e => e, fun _ _ e => e.elim⟩)
+  cases p with
+  | one e => exact e
+  | cons e _ => exact e
 /-- the directed cycle on `k+1` points -/
 def Cyc (k : Nat) : Fin (k+1) → Fin (k+1) → Prop := fun a b => b.val = a.val + 1 ∨ (a.val = k ∧ b.val = 0)
 /-- Avoid(m, F) for F = all directed cycles; `I` with `m` elements -/
 def AvoidCycles (R : I → I → Prop) := ∀ k, ¬ Contains (Cyc k) R
 def Closed (R : I → I → Prop) (k : Nat) (f : Nat → I) := f (k+1) = f 0 ∧ ∀ t, t ≤ k → R (f t) (f (t+1))
+theorem avoidCycles_iff (R : I → I → Prop) : AvoidCycles R ↔ Avoid (fun k P => ∃ l, ∃ h : k = l + 1, P = fun a b => Cyc l (h ▸ a) (h ▸ b)) R :=
+  ⟨fun h _ _ ⟨l, e, q⟩ c => by subst e; subst q; exact h l c, fun h l c => h (l+1) _ ⟨l, rfl, rfl⟩ c⟩
 theorem closed_of_path {R : I → I → Prop} {i j} (p : Path R i j) : ∃ k, ∃ f : Nat → I, f 0 = i ∧ f (k+1) = j ∧ ∀ t, t ≤ k → R (f t) (f (t+1)) := by
   induction p with
   | @one i j h => exact ⟨0, fun t => if t = 0 then i else j, rfl, rfl, fun t ht => by

@@ -39,15 +39,23 @@ open Str
 variable {I V M U J W N X : Type}
 /-- the renamed structure -/
 def Str.rename (r : Ren I V M U J W N X) (Y : Str I V M U) : Str J W N X where
-  adm t := Y.adm (r.B t)
+  adm t n := Y.adm (r.B t) (r.m.inv n)
   cand t n x t' := Y.cand (r.B t) (r.m.inv n) (r.u.inv x) (r.B t')
   sel t n x := r.T (Y.sel (r.B t) (r.m.inv n) (r.u.inv x))
   mem t n x := r.m.to (Y.mem (r.B t) (r.m.inv n) (r.u.inv x))
   reset x := Y.reset (r.u.inv x)
   init x := r.m.to (Y.init (r.u.inv x))
   goal t := Y.goal (r.B t)
-  sel_cand t n x h := by show Y.cand _ _ _ (r.B (r.T _)); rw [r.BT]; exact Y.sel_cand _ _ _ h
-  cand_adm t n x t' h c := Y.cand_adm _ _ _ _ h c
+  sel_cand t n x h := by
+    have := Y.sel_cand _ _ (r.u.inv x) h
+    have e : r.m.inv (if Y.reset (r.u.inv x) = true then r.m.to (Y.init (r.u.inv x)) else n) =
+      if Y.reset (r.u.inv x) = true then Y.init (r.u.inv x) else r.m.inv n := by split <;> simp only [r.m.left]
+    show Y.cand _ (r.m.inv _) _ (r.B (r.T _)); rw [r.BT, e]; exact this
+  closed t n x h := by
+    have := Y.closed _ _ (r.u.inv x) h
+    have e : r.m.inv (if Y.reset (r.u.inv x) = true then r.m.to (Y.init (r.u.inv x)) else n) =
+      if Y.reset (r.u.inv x) = true then Y.init (r.u.inv x) else r.m.inv n := by split <;> simp only [r.m.left]
+    show Y.adm (r.B (r.T _)) (r.m.inv (r.m.to _)); rw [r.BT, r.m.left, e]; exact this
 
 /-! ### The species: component sets with bijections ↦ structures -/
 def Str.map (σ : Bij I J) (Y : Str I V M U) : Str J V M U := Y.rename ⟨σ, fun _ => Bij.id V, Bij.id M, Bij.id U⟩
@@ -68,7 +76,7 @@ theorem Str.Iso.symm {Y : Str I V M U} {Z : Str J W N X} : Y.Iso Z → Z.Iso Y :
 
 section
 variable (r : Ren I V M U J W N X) (Y : Str I V M U)
-theorem adm_T {s} : (Y.rename r).adm (r.T s) ↔ Y.adm s := by show Y.adm _ ↔ _; rw [r.BT]
+theorem adm_T {s m} : (Y.rename r).adm (r.T s) (r.m.to m) ↔ Y.adm s m := by show Y.adm _ _ ↔ _; rw [r.BT, r.m.left]
 theorem goal_T {s} : (Y.rename r).goal (r.T s) ↔ Y.goal s := by show Y.goal _ ↔ _; rw [r.BT]
 theorem live_T (m u) : r.m.inv ((Y.rename r).live (r.m.to m) (r.u.to u)) = Y.live m u := by
   unfold Str.live; show r.m.inv (if Y.reset (r.u.inv (r.u.to u)) = true then r.m.to (Y.init (r.u.inv (r.u.to u))) else r.m.to m) = _
@@ -122,7 +130,12 @@ theorem stable_T {p} : (Y.rename r).Stable (P r p) ↔ Y.Stable p := by
   · intro h w; have := h (w.map r.u.to); rw [run_T] at this; exact r.T_inj this
   · intro h w; obtain ⟨v, rfl⟩ := words r w; rw [run_T]; exact congrArg r.T (h v)
 
-theorem Str.isSystem_rename (h : Y.IsSystem) : (Y.rename r).IsSystem where
+theorem leaves_T {i s s' m w} (h : Y.Leaves i s s' m w) : (Y.rename r).Leaves (r.c.to i) (r.T s) (r.T s') (r.m.to m) (w.map r.u.to) := by
+  obtain ⟨p, a, a', d, o, e, f, g⟩ := h
+  have q : ∀ s, ((Y.rename r).run (r.T s, r.m.to m) (w.map r.u.to)).2 = r.m.to (Y.run (s, m) w).2 := fun s => congrArg Prod.snd (run_T r Y w (s, m))
+  exact ⟨path_T r Y p, (adm_T r Y).2 a, (adm_T r Y).2 a', fun e => d ((at_T r).1 e), (off_T r).2 o, by rw [q, q, e],
+    by rw [run_T1, run_T1]; exact (at_T r).2 f, by rw [run_T1, run_T1]; exact fun e => g (r.T_inj e)⟩
+theorem Str.core_rename (h : Y.Core) : (Y.rename r).Core where
   linked := by
     obtain ⟨⟨i, j, n⟩, c⟩ := h.linked
     refine ⟨⟨_, _, fun e => n (r.c.inj e)⟩, fun a b => ?_⟩
@@ -133,13 +146,13 @@ theorem Str.isSystem_rename (h : Y.IsSystem) : (Y.rename r).IsSystem where
       | step _ e ih => exact .step ih (e.imp (arc_T r Y) (arc_T r Y))
     exact this _ _ (c a b)
   purposeful := by
-    obtain ⟨⟨s, a⟩, c⟩ := h.purposeful
-    refine ⟨⟨_, (adm_T r Y).2 a⟩, fun t n a => ?_⟩
+    obtain ⟨⟨s, m, a⟩, c⟩ := h.purposeful
+    refine ⟨⟨_, _, (adm_T r Y).2 a⟩, fun t n a => ?_⟩
     obtain ⟨s, rfl⟩ := states r t; obtain ⟨m, rfl⟩ := mems r n; obtain ⟨w, g⟩ := c s m ((adm_T r Y).1 a)
     exact ⟨_, by rw [run_T1]; exact (goal_T r Y).2 g⟩
   together := by
-    intro j; obtain ⟨i, rfl⟩ := comps r j; obtain ⟨s, s', a, a', o, g, g'⟩ := h.together i
-    exact ⟨_, _, (adm_T r Y).2 a, (adm_T r Y).2 a', (off_T r).2 o, (goal_T r Y).2 g, fun c => g' ((goal_T r Y).1 c)⟩
+    intro j; obtain ⟨i, rfl⟩ := comps r j; obtain ⟨s, s', m, m', a, a', o, g, g'⟩ := h.together i
+    exact ⟨_, _, _, _, (adm_T r Y).2 a, (adm_T r Y).2 a', (off_T r).2 o, (goal_T r Y).2 g, fun c => g' ((goal_T r Y).1 c)⟩
   holistic := by
     obtain ⟨i, s, s', m, u, a, a', e, d⟩ := h.holistic
     exact ⟨_, _, _, r.m.to m, r.u.to u, (adm_T r Y).2 a, (adm_T r Y).2 a', (at_T r).2 e, by rw [next_T, next_T]; exact fun e => d ((at_T r).1 e)⟩
@@ -150,16 +163,15 @@ theorem Str.isSystem_rename (h : Y.IsSystem) : (Y.rename r).IsSystem where
     exact n s' ⟨(at_T r).1 f.1, (off_T r).1 f.2⟩ ((goal_T r Y).1 c)
   feedback := by obtain ⟨i, p⟩ := h.feedback; exact ⟨_, path_T r Y p⟩
   positive := by
-    obtain ⟨i, s, s', m, w, p, a, a', d, o, e, l⟩ := h.positive
-    exact ⟨_, _, _, r.m.to m, w.map r.u.to, path_T r Y p, (adm_T r Y).2 a, (adm_T r Y).2 a', fun e => d ((at_T r).1 e), (off_T r).2 o,
-      by rw [run_T1, run_T1]; exact fun c => e ((at_T r).1 c), by rw [run_T1, run_T1]; exact large_T r l⟩
+    obtain ⟨i, s, s', m, w, w', l, e, g⟩ := h.positive
+    exact ⟨_, _, _, r.m.to m, w.map r.u.to, w'.map r.u.to, leaves_T r Y l, by rw [← List.map_append, run_T1, run_T1]; exact fun c => e ((at_T r).1 c),
+      by rw [← List.map_append, run_T1, run_T1]; exact large_T r g⟩
   keeps := by
     obtain ⟨s, s', m, u, a, a', d, e⟩ := h.keeps
     exact ⟨_, _, r.m.to m, r.u.to u, (adm_T r Y).2 a, (adm_T r Y).2 a', small_T r d, by rw [next_T, next_T]; exact small_T r e⟩
   negative := by
-    obtain ⟨i, s, s', m, w, p, a, a', d, o, e⟩ := h.negative
-    exact ⟨_, _, _, r.m.to m, w.map r.u.to, path_T r Y p, (adm_T r Y).2 a, (adm_T r Y).2 a', fun e => d ((at_T r).1 e), (off_T r).2 o,
-      by rw [run_T1, run_T1, e]⟩
+    obtain ⟨i, s, s', m, w, w', l, e⟩ := h.negative
+    exact ⟨_, _, _, r.m.to m, w.map r.u.to, w'.map r.u.to, leaves_T r Y l, by rw [← List.map_append, run_T1, run_T1, e]⟩
   nonlinear := by
     obtain ⟨i, j, s, s', t, t', m, u, a, b, c, d, o, o', e, e', x, y⟩ := h.nonlinear
     exact ⟨_, r.c.to j, _, _, _, _, r.m.to m, r.u.to u, (adm_T r Y).2 a, (adm_T r Y).2 b, (adm_T r Y).2 c, (adm_T r Y).2 d, (off_T r).2 o, (off_T r).2 o',
@@ -173,26 +185,46 @@ theorem Str.isSystem_rename (h : Y.IsSystem) : (Y.rename r).IsSystem where
     intro w; obtain ⟨w, rfl⟩ := words r w; obtain ⟨s, m, s', m', a, a', d⟩ := h.resists w
     exact ⟨_, r.m.to m, _, r.m.to m', (adm_T r Y).2 a, (adm_T r Y).2 a', by rw [run_T1, run_T1]; exact fun e => d (r.T_inj e)⟩
   appears := by
-    obtain ⟨s, m, u, w, u', i, j, a, n, l⟩ := h.appears
-    refine ⟨r.T s, r.m.to m, r.u.to u, w.map r.u.to, r.u.to u', r.c.to i, r.c.to j, (adm_T r Y).2 a, fun c => n ((link_T r Y (p := (s, m))).1 c), ?_⟩
-    have := run_T r Y (u :: w) (s, m); rw [show (Y.rename r).run (r.T s, r.m.to m) (r.u.to u :: w.map r.u.to) = _ from this]; exact (link_T r Y).2 l
+    obtain ⟨s, m, w, u, i, j, a, n, l⟩ := h.appears
+    refine ⟨r.T s, r.m.to m, w.map r.u.to, r.u.to u, r.c.to i, r.c.to j, (adm_T r Y).2 a, fun c => n ((link_T r Y (p := (s, m))).1 c), ?_⟩
+    rw [show (Y.rename r).run (r.T s, r.m.to m) (w.map r.u.to) = _ from run_T r Y w (s, m)]; exact (link_T r Y).2 l
   vanishes := by
-    obtain ⟨s, m, u, w, u', i, j, a, n, l⟩ := h.vanishes
-    refine ⟨r.T s, r.m.to m, r.u.to u, w.map r.u.to, r.u.to u', r.c.to i, r.c.to j, (adm_T r Y).2 a, (link_T r Y (p := (s, m))).2 n, ?_⟩
-    have := run_T r Y (u :: w) (s, m); rw [show (Y.rename r).run (r.T s, r.m.to m) (r.u.to u :: w.map r.u.to) = _ from this]; exact fun c => l ((link_T r Y).1 c)
+    obtain ⟨s, m, w, u, i, j, a, n, l⟩ := h.vanishes
+    refine ⟨r.T s, r.m.to m, w.map r.u.to, r.u.to u, r.c.to i, r.c.to j, (adm_T r Y).2 a, (link_T r Y (p := (s, m))).2 n, ?_⟩
+    rw [show (Y.rename r).run (r.T s, r.m.to m) (w.map r.u.to) = _ from run_T r Y w (s, m)]; exact fun c => l ((link_T r Y).1 c)
   emergent := by
-    intro j; obtain ⟨i, rfl⟩ := comps r j; obtain ⟨s, s', a, a', e, g, g'⟩ := h.emergent i
-    exact ⟨_, _, (adm_T r Y).2 a, (adm_T r Y).2 a', (at_T r).2 e, (goal_T r Y).2 g, fun c => g' ((goal_T r Y).1 c)⟩
+    intro j; obtain ⟨i, rfl⟩ := comps r j; obtain ⟨s, s', m, m', a, a', e, g, g'⟩ := h.emergent i
+    exact ⟨_, _, _, _, (adm_T r Y).2 a, (adm_T r Y).2 a', (at_T r).2 e, (goal_T r Y).2 g, fun c => g' ((goal_T r Y).1 c)⟩
   undirected := by
     intro w; obtain ⟨w, rfl⟩ := words r w; obtain ⟨s, m, a, n⟩ := h.undirected w
     exact ⟨_, r.m.to m, (adm_T r Y).2 a, by rw [run_T1]; exact fun c => n ((goal_T r Y).1 c)⟩
   restless := by
-    obtain ⟨⟨s, m, a, k⟩, h⟩ := h.restless
-    refine ⟨⟨r.T s, r.m.to m, (adm_T r Y).2 a, fun c => k ((stable_T r Y (p := (s, m))).1 c)⟩, fun t n a k => ?_⟩
-    obtain ⟨s, rfl⟩ := states r t; obtain ⟨m, rfl⟩ := mems r n
-    obtain ⟨u, q⟩ := h s m ((adm_T r Y).1 a) fun c => k ((stable_T r Y (p := (s, m))).2 c)
-    refine ⟨r.u.to u, fun c => q ?_⟩
-    rw [show (Y.rename r).step (r.T s, r.m.to m) (r.u.to u) = _ from step_T r Y (s, m) u] at c; exact (stable_T r Y).1 c
+    intro t n a k; obtain ⟨s, rfl⟩ := states r t; obtain ⟨m, rfl⟩ := mems r n
+    exact h.restless s m ((adm_T r Y).1 a) ((stable_T r Y (p := (s, m))).1 k)
+theorem P_inj {p q} (h : P r p = P r q) : p = q :=
+  Prod.ext (r.T_inj (congrArg Prod.fst h)) (r.m.inj (congrArg Prod.snd h))
+/-- renaming commutes with "what can be met from here" -/
+theorem after_rename (p) : (Y.after p).rename r = (Y.rename r).after (P r p) := by
+  have e1 : ((Y.after p).rename r).adm = ((Y.rename r).after (P r p)).adm := by
+    funext t n; obtain ⟨s, rfl⟩ := states r t; obtain ⟨m, rfl⟩ := mems r n
+    apply propext; constructor
+    · rintro ⟨w, h⟩; refine ⟨w.map r.u.to, ?_⟩; rw [run_T, h]; show (r.T (r.B (r.T s)), r.m.to (r.m.inv (r.m.to m))) = _; rw [r.BT, r.m.left]
+    · rintro ⟨w, h⟩; obtain ⟨w, rfl⟩ := words r w; rw [run_T] at h
+      refine ⟨w, ?_⟩; rw [r.BT, r.m.left]; exact P_inj r h
+  have e2 : ((Y.after p).rename r).cand = ((Y.rename r).after (P r p)).cand := by
+    funext t n x t'; apply propext
+    show (_ ∨ _) ↔ (_ ∨ _); refine or_congr Iff.rfl ⟨fun h => ?_, fun h => ?_⟩
+    · show t' = r.T _; rw [← h, r.TB]
+    · show r.B t' = _; rw [show t' = r.T _ from h, r.BT]
+  have ext : ∀ A Z : Str J W N X, A.adm = Z.adm → A.cand = Z.cand → A.sel = Z.sel → A.mem = Z.mem → A.reset = Z.reset → A.init = Z.init →
+      A.goal = Z.goal → A = Z := by
+    rintro ⟨⟩ ⟨⟩ h1 h2 h3 h4 h5 h6 h7; cases h1; cases h2; cases h3; cases h4; cases h5; cases h6; cases h7; rfl
+  exact ext _ _ e1 e2 rfl rfl rfl rfl rfl
+theorem Str.isSystem_rename (h : Y.IsSystem) : (Y.rename r).IsSystem := by
+  obtain ⟨⟨s, m, a⟩, h⟩ := h
+  refine ⟨⟨r.T s, r.m.to m, (adm_T r Y).2 a⟩, fun t n a => ?_⟩
+  obtain ⟨s, rfl⟩ := states r t; obtain ⟨m, rfl⟩ := mems r n
+  have := core_rename r _ (h s m ((adm_T r Y).1 a)); rwa [after_rename] at this
 end
 /-- **THEOREM 3: being a system is a property of the isomorphism class.** -/
 theorem Str.isSystem_iso {Y : Str I V M U} {Z : Str J W N X} (h : Y.Iso Z) : Y.IsSystem ↔ Z.IsSystem := by
