@@ -88,7 +88,7 @@ def Feedback := ∃ i, Path Y.Arc i i
 /-- a change made in `i` alone leaves `i` (after `w` it is only in the other components, the memory being the same) -/
 def Leaves (i : I) (s s' : I → V) (m : M) (w : List U) := Path Y.Arc i i ∧ Y.adm s m ∧ Y.adm s' m ∧ s i ≠ s' i ∧ Off i s s' ∧
   (Y.run (s, m) w).2 = (Y.run (s', m) w).2 ∧ (Y.run (s, m) w).1 i = (Y.run (s', m) w).1 i ∧ (Y.run (s, m) w).1 ≠ (Y.run (s', m) w).1
-/-- positive feedback: the change goes round a loop, comes back to `i`, and is larger than it was ("affects a lot") -/
+/-- positive feedback: the change goes round a loop, comes back to `i`, and then touches more components than before ("affects a lot") -/
 def Positive := ∃ i s s' m w w', Y.Leaves i s s' m w ∧
   (Y.run (s, m) (w ++ w')).1 i ≠ (Y.run (s', m) (w ++ w')).1 i ∧ Large (Y.run (s, m) (w ++ w')).1 (Y.run (s', m) (w ++ w')).1
 /-- "affects similarly" -/
@@ -111,7 +111,7 @@ def Vanishes := ∃ s m w u i j, Y.adm s m ∧ Y.LinkAt (s, m) u i j ∧ ¬ Y.Li
 def Emergent := ∀ i, ∃ s s' m m', Y.adm s m ∧ Y.adm s' m' ∧ s i = s' i ∧ Y.goal s ∧ ¬ Y.goal s'
 /-- "... and not from external direction": no input word imposes the goal -/
 def Undirected := ∀ w, ∃ s m, Y.adm s m ∧ ¬ Y.goal (Y.run (s, m) w).1
-/-- "no stable equilibrium": a rest may last for a while (even for ever under one input), but never against every input -/
+/-- "almost never reaches a stable equilibrium", read as "never" (a choice; it already follows from asking `Core` everywhere): a rest may last for a while (even for ever under one input), but never against every input -/
 def Restless := ∀ s m, Y.adm s m → ¬ Y.Stable (s, m)
 /-- The seventeen conditions, on the situations that `adm` admits. -/
 structure Core : Prop where

@@ -25,11 +25,19 @@ def Steps (c : Nat → Int) := (∀ t, c t ≤ c (t+1)) ∧ (∀ T, ∃ t, T ≤
 /-- accelerates up to `k`, then slows down to a ceiling -/
 def SCurve (c : Nat → Int) := (∀ t, c t ≤ c (t+1)) ∧ Converging c ∧ ∃ k, 0 < k ∧ c 0 < c k ∧
   (∀ t, t < k → c (t+1) - c t ≤ c (t+2) - c (t+1)) ∧ ∀ t, k ≤ t → c (t+2) - c (t+1) ≤ c (t+1) - c t
-/-- hysteresis: `u` holds a state steadily; after a detour through another input `v`, `u` holds steadily a different one -/
-def Str.Hysteresis (Y : Str I V M U) := ∃ s m u v, Y.adm s m ∧ u ≠ v ∧ (Y.run (s, m) [u, u]).1 = (Y.run (s, m) [u]).1 ∧
-  (Y.run (s, m) [u, v, u, u]).1 = (Y.run (s, m) [u, v, u]).1 ∧ (Y.run (s, m) [u, v, u]).1 ≠ (Y.run (s, m) [u]).1
-/-- bounded, never settling into a cycle, and sensitive, under one constant input (so the irregularity is its own): a non-simple attractor -/
+/-- hysteresis: `u` holds a state steadily, but a detour through another input `v` leaves it, under the same `u`, steadily in
+a different state than waiting just as long without the detour -/
+def Str.Hysteresis (Y : Str I V M U) := ∃ s m u v, Y.adm s m ∧ u ≠ v ∧
+  (∀ n, (Y.run (s, m) (u :: List.replicate n u)).1 = (Y.run (s, m) [u]).1) ∧
+  (∀ n, (Y.run (s, m) ([u, v, u] ++ List.replicate n u)).1 = (Y.run (s, m) [u, v, u]).1) ∧
+  (Y.run (s, m) [u, v, u]).1 ≠ (Y.run (s, m) [u, u, u]).1
+/-- a law whose steps do not depend on the input (a clock) has no hysteresis -/
+theorem no_hysteresis_of_clock (Y : Str I V M U) (h : ∀ p u v, Y.step p u = Y.step p v) : ¬ Y.Hysteresis := by
+  rintro ⟨s, m, u, v, _, _, _, _, d⟩; apply d; show (Y.step (Y.step _ v) u).1 = (Y.step (Y.step _ u) u).1; rw [h _ v u]
+/-- bounded, never settling into a cycle, and sensitive, under one constant input and without consulting the memory (so that the
+irregularity is neither fed in nor read off a stored list): a non-simple attractor -/
 def Str.Chaotic (Y : Str I V M U) (p : (I → V) × M) (u : U) (q : (I → V) → Int) :=
+  (∀ s m m', Y.next s m u = Y.next s m' u) ∧
   (∃ B : Nat, ∀ t, (q (Y.course p (fun _ => u) t).1).natAbs ≤ B) ∧ ¬ Cyclic (fun t => q (Y.course p (fun _ => u) t).1) ∧ Y.Sensitive p fun _ => u
 /-- the dominant pattern `P` holds on `[a,b)`, a secondary one `Q` replaces it on `[b,e)` -/
 def Replaces (P Q : Nat → Nat → Prop) (a b e : Nat) := a < b ∧ b < e ∧ P a b ∧ ¬ P a e ∧ Q b e ∧ ¬ Q a e
@@ -46,10 +54,10 @@ theorem not_diverging_of_cyclic {c} : Cyclic c → ¬ Diverging c := by
   have q := hT (N + T*p) (Nat.le_trans (Nat.le_mul_of_pos_right T hp) (Nat.le_add_left _ _))
   rw [this] at q; exact Nat.lt_irrefl _ q
 theorem not_chaotic_of_converging (Y : Str I V M U) (p u q) (h : Converging fun t => q (Y.course p (fun _ => u) t).1) : ¬ Y.Chaotic p u q :=
-  fun c => c.2.1 (cyclic_of_converging h)
+  fun c => c.2.2.1 (cyclic_of_converging h)
 theorem history_of_hysteresis (Y : Str I V M U) (h : Y.Hysteresis) : ∃ s m w w' u, Y.adm s m ∧
     (Y.run (s, m) (w ++ [u])).1 ≠ (Y.run (s, m) (w' ++ [u])).1 := by
-  obtain ⟨s, m, u, v, a, _, _, _, d⟩ := h; exact ⟨s, m, [u, v], [], u, a, d⟩
+  obtain ⟨s, m, u, v, a, _, _, _, d⟩ := h; exact ⟨s, m, [u, v], [u, u], u, a, d⟩
 
 /-! coupling is a matter of degree: one structure is coupled at least as tightly as another when it has all its arcs -/
 def Tighter (R R' : I → I → Prop) := ∀ i j, R' i j → R i j

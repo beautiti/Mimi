@@ -71,6 +71,14 @@ theorem Str.rename_symm (r : Ren I V M U J W N X) (Y : Str I V M U) : (Y.rename 
   simp only [Str.rename, Ren.symm_B, Ren.symm_T, Ren.BT, hm, hu, hm']
 /-- isomorphic: equal after renaming -/
 def Str.Iso (Y : Str I V M U) (Z : Str J W N X) : Prop := ∃ r, Y.rename r = Z
+theorem Str.Iso.refl (Y : Str I V M U) : Y.Iso Y := ⟨⟨Bij.id I, fun _ => Bij.id V, Bij.id M, Bij.id U⟩, rfl⟩
+theorem Str.Iso.trans {K V' M' U' : Type} {X₀ : Str I V M U} {Y : Str J W N X} {Z : Str K V' M' U'} : X₀.Iso Y → Y.Iso Z → X₀.Iso Z := by
+  rintro ⟨r, rfl⟩ ⟨q, rfl⟩
+  refine ⟨⟨q.c.comp r.c, fun i => (q.v (r.c.to i)).comp (r.v i), q.m.comp r.m, q.u.comp r.u⟩, ?_⟩
+  have T : ∀ s, Ren.T ⟨q.c.comp r.c, fun i => (q.v (r.c.to i)).comp (r.v i), q.m.comp r.m, q.u.comp r.u⟩ s = q.T (r.T s) := by
+    intro s; funext k
+    show (q.v (r.c.to (r.c.inv (q.c.inv k)))).to ((r.v (r.c.inv (q.c.inv k))).to (s (r.c.inv (q.c.inv k)))) = _; rw [r.c.right]; rfl
+  unfold Str.rename; simp only [T]; rfl
 theorem Str.Iso.symm {Y : Str I V M U} {Z : Str J W N X} : Y.Iso Z → Z.Iso Y := by
   rintro ⟨r, rfl⟩; exact ⟨r.symm, Y.rename_symm r⟩
 
