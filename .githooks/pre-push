@@ -1,5 +1,5 @@
 #!/bin/bash
-# Gates EVERY ref in the push, not just the current branch. git feeds one line per
+# Runs the FULL chain (G1-G5 and F) on EVERY ref in the push, not just the current branch. git feeds one line per
 # ref on stdin: <local ref> <local sha> <remote ref> <remote sha>.
 # Bypass: git push --no-verify
 set -uo pipefail

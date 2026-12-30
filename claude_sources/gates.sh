@@ -1,9 +1,13 @@
 #!/bin/bash
-# usage: gates.sh ROOT
-# Gates that need nothing but python3 and coreutils. Exit 0 = pass, 1 = fail.
-# The full chain (Lean, CaDiCaL, drat-trim, cake_lpr) lives in verify.sh / CI.
+# usage: gates.sh ROOT [fast]   exit 0 = pass, 1 = fail
+#   full (default)  G1-G5 and F -- the whole chain, about 35 s
+#   fast            G1-G4 only  -- textual and reproducibility gates, under 1 s
+# G1-G4 need nothing but python3 and coreutils.
+# G5 and F need Lean, CaDiCaL, drat-trim and cake_lpr: taken from the environment,
+# else from TOOLDIR (default ~/t). Install them with install_tools.sh.
 set -uo pipefail
-R="${1:?usage: gates.sh ROOT}"
+R="${1:?usage: gates.sh ROOT [fast]}"
+MODE="${2:-full}"
 SPEC=f218075fb52b96cf87e523010c3a942354a84d39a5092f34564fbd52eb16506f
 ANCHORS=(.github/workflows/verify.yml claude_sources/verify.sh claude_sources/forb_cnf.py
          claude_sources/lean/Check.lean claude_sources/lean/Definition.lean
@@ -18,6 +22,15 @@ bad() { printf '  FAIL  %s\n' "$1" >&2; fail=1; }
 if [ ! -e "$R/Asa’s/LOCKED_SPEC.md" ] && [ ! -d "$R/claude_sources" ]; then
   printf '  skip  no spec tree here, nothing to gate\n' >&2; exit 0
 fi
+
+# Tools: from the environment, or from TOOLDIR (default ~/t) as install_tools.sh lays them out.
+D="${TOOLDIR:-$HOME/t}"
+: "${LEAN:=$D/lean-4.15.0-linux/bin/lean}" "${CADICAL:=$D/cadical/build/cadical}"
+: "${DRAT:=$D/drat-trim/drat-trim}" "${CAKE:=$D/cake_lpr/cake_lpr}"
+export LEAN CADICAL DRAT CAKE
+missing=""
+for v in LEAN CADICAL DRAT CAKE; do [ -x "${!v}" ] || missing="$missing $v"; done
+[ "$MODE" = fast ] && missing=" (fast mode)"
 
 # G1  the locked spec is byte-identical to the fingerprint every file cites
 f="$R/Asa’s/LOCKED_SPEC.md"
@@ -50,15 +63,29 @@ if compgen -G "$R/claude_sources/lean/*.lean" > /dev/null; then
   [ -z "$s" ] && [ -z "$x" ] && ok "G4 no sorry, no declared axiom"
 else bad "G4 no Lean sources found"; fi
 
-# F   the full chain, only when all four tools are present
-if [ -n "${LEAN:-}" ] && [ -n "${CADICAL:-}" ] && [ -n "${DRAT:-}" ] && [ -n "${CAKE:-}" ] \
-   && [ -x "${LEAN:-/nonexistent}" ] && [ -x "${CADICAL:-/nonexistent}" ] \
-   && [ -x "${DRAT:-/nonexistent}" ] && [ -x "${CAKE:-/nonexistent}" ]; then
+# G5  the committed certificate itself is accepted by cake_lpr, and a damaged one is not
+if [ -z "$missing" ] && [ -f "$R/Asa’s/forb.cnf" ] && [ -f "$R/Asa’s/forb.lrat" ]; then
+  if "$CAKE" "$R/Asa’s/forb.cnf" "$R/Asa’s/forb.lrat" 2>/dev/null | grep -qx 's VERIFIED UNSAT'; then
+    h=$(mktemp); head -c $(( $(stat -c %s "$R/Asa’s/forb.lrat") / 2 )) "$R/Asa’s/forb.lrat" > "$h"
+    if "$CAKE" "$R/Asa’s/forb.cnf" "$h" 2>&1 | grep -qx 's VERIFIED UNSAT'
+    then bad "G5 damaged certificate was accepted -- the checker is broken"
+    else ok "G5 committed certificate verified, damaged copy rejected"; fi
+    rm -f "$h"
+  else bad "G5 committed Asa’s/forb.lrat is not a valid certificate for forb.cnf"; fi
+elif [ "$MODE" = fast ]; then printf '  --    G5 deferred to pre-push\n' >&2
+else printf '  --    G5 skipped: cake_lpr not present\n' >&2
+fi
+
+# F   the full chain, rebuilt from source and re-verified end to end
+if [ -z "$missing" ]; then
   o=$(mktemp -d)
-  if "$R/claude_sources/verify.sh" "$o" > "$o/log" 2>&1; then ok "F  full chain (8 gates)"
+  if "$R/claude_sources/verify.sh" "$o" > "$o/log" 2>&1; then
+    ok "F  full chain: Lean + axiom gate + CaDiCaL + drat-trim + cake_lpr, 2 negative controls"
   else bad "F  full chain failed; log: $o/log"; fi
+elif [ "$MODE" = fast ]; then
+  printf '  --    F  deferred to pre-push\n' >&2
 else
-  printf '  --    F  full chain skipped: LEAN/CADICAL/DRAT/CAKE not all present (CI runs it)\n' >&2
+  bad "F  tools missing:$missing -- run claude_sources/install_tools.sh"
 fi
 
 exit $fail

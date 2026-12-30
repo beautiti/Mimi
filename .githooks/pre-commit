@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs the local gates against the tree that is about to be committed (the index),
+# Runs the FAST gates (G1-G4) against the tree that is about to be committed (the index),
 # not the working tree. Branch-independent: .git/hooks is outside the commit graph,
 # so this fires on every branch in this clone. Bypass: git commit --no-verify
 set -uo pipefail
@@ -10,5 +10,5 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 tree=$(git write-tree) || { echo "pre-commit: unmerged index" >&2; exit 1; }
 git archive "$tree" | tar -x -C "$T"
 echo "pre-commit: gating index tree $tree" >&2
-bash "$G" "$T" || { echo "pre-commit: BLOCKED (override: git commit --no-verify)" >&2; exit 1; }
+bash "$G" "$T" fast || { echo "pre-commit: BLOCKED (override: git commit --no-verify)" >&2; exit 1; }
 echo "pre-commit: passed" >&2
