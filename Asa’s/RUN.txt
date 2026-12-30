@@ -1,0 +1,22 @@
+Spec SHA-256: f218075fb52b96cf87e523010c3a942354a84d39a5092f34564fbd52eb16506f
+date: 2026-12-30T01:41:08Z
+commit: c67eed6f106007be009439f27c2b98735e95d6d3c8dfec66431843e409d10885
+run: https://github.com/beautiti/Mimi/actions/runs/52656170198
+forb(6,feedback): 15 arcs -> s SATISFIABLE
+forb(6,feedback): 16 arcs -> s UNSATISFIABLE
+drat-trim: s VERIFIED
+cake_lpr: s VERIFIED UNSAT
+damaged certificate: rejected
+smuggled axiom: rejected
+AXIOM CHECK PASSED: 239 theorems, only propext, Classical.choice, Quot.sound
+SHA-256:
+ef1cb2ea519d4021da6bedcb8200b42f673a6ae615be0ffb079b21e2b71a62b7  lean/Check.lean
+8f8808aeb5771bb86006ae18461ee59f7cd4c5255616302964604bd11aad221e  lean/Definition.lean
+c85339b80192283a79ceb14094e897aa0190a0cc1281b76ba9aa0732f11f727d  lean/Example.lean
+353da5b0d8b9d70c9cab7f51f119eb0284fd35fc28a21dde9fbf987b4421c801  lean/Patterns.lean
+16e5ff9e9666134ceeaf90dfd3cdfc59ac99469e65231f90f8812f560be8c721  lean/Species.lean
+a97f59191477cbad260894b0c88cb9a0527ac7f62822b8143b61c15e2e8c0031  forb_cnf.py
+9b1b49fb7be2abd4f5bf83c69af22b56ba4e6ad0ec842fcbb5e0234bb5cffcd1  verify.sh
+74b10aed6397f8e2fb44bb2d4a46248dd38e5d72c6085e83866b11b56b68e54e  LEAN_OUTPUT.txt
+6d61eb55a523b0782f0ef52338c8ecc737604fb1f3918b5ef36d81cd785fd8da  forb.cnf
+2c6b7cff04de3a7fdd019cc94161b9db47589bb6ff476aec5fb9395794ff6b7a  forb.lrat

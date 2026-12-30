@@ -1,0 +1,310 @@
+Spec SHA-256: f218075fb52b96cf87e523010c3a942354a84d39a5092f34564fbd52eb16506f
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+Species.lean:117:77: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Asa.Avoid.sub: []
+Asa.Bij.comp.proof_1: [propext]
+Asa.Bij.comp.proof_2: [propext]
+Asa.Bij.id.proof_1: []
+Asa.Bij.id.proof_2: []
+Asa.Bij.inj: []
+Asa.Bij.left: []
+Asa.Bij.mk.inj: []
+Asa.Bij.mk.injEq: [propext]
+Asa.Bij.mk.sizeOf_spec: []
+Asa.Bij.right: []
+Asa.Contains.trans: []
+Asa.Example.Q.proof_1: [propext]
+Asa.Example.Q_closed: [propext, Quot.sound]
+Asa.Example.Q_run: [propext, Quot.sound]
+Asa.Example.W.proof_1: [propext]
+Asa.Example.all_st: [propext, Quot.sound]
+Asa.Example.arc01: [propext]
+Asa.Example.arc12: [propext]
+Asa.Example.arc20: [propext]
+Asa.Example.back.proof_1: [propext]
+Asa.Example.c2.eq_1: [propext]
+Asa.Example.code.proof_1: [propext]
+Asa.Example.code_lt: [propext]
+Asa.Example.components_matter: [propext, Quot.sound, Classical.choice]
+Asa.Example.connected: [propext, Quot.sound]
+Asa.Example.core: [propext, Quot.sound, Classical.choice]
+Asa.Example.decEx.proof_1: [Classical.choice, propext, Quot.sound]
+Asa.Example.dec_code: [propext, Quot.sound]
+Asa.Example.eq_of_code: [propext, Quot.sound]
+Asa.Example.go.proof_1: [propext]
+Asa.Example.isSystem: [propext, Quot.sound, Classical.choice]
+Asa.Example.loop0: [propext]
+Asa.Example.loop1: [propext]
+Asa.Example.loop2: [propext]
+Asa.Example.mk.proof_1: [propext]
+Asa.Example.mk.proof_2: [propext]
+Asa.Example.moves: [propext, Classical.choice, Quot.sound]
+Asa.Example.ne_of_code: [propext]
+Asa.P_inj: [Quot.sound]
+Asa.Path.trans: []
+Asa.Ren.BT: [Quot.sound]
+Asa.Ren.TB: [Quot.sound]
+Asa.Ren.T_at: []
+Asa.Ren.T_inj: [Quot.sound]
+Asa.Ren.mk.inj: []
+Asa.Ren.mk.injEq: [propext]
+Asa.Ren.mk.sizeOf_spec: []
+Asa.Ren.symm_B: []
+Asa.Ren.symm_T: [Quot.sound]
+Asa.Str.Core.appears: []
+Asa.Str.Core.emergent: []
+Asa.Str.Core.feedback: []
+Asa.Str.Core.fragile: []
+Asa.Str.Core.history: []
+Asa.Str.Core.holistic: []
+Asa.Str.Core.keeps: []
+Asa.Str.Core.linked: []
+Asa.Str.Core.negative: []
+Asa.Str.Core.nonlinear: []
+Asa.Str.Core.positive: []
+Asa.Str.Core.purposeful: []
+Asa.Str.Core.resists: []
+Asa.Str.Core.restless: []
+Asa.Str.Core.together: []
+Asa.Str.Core.undirected: []
+Asa.Str.Core.vanishes: []
+Asa.Str.CoreAvoids.contextFree: []
+Asa.Str.CoreAvoids.cut: []
+Asa.Str.CoreAvoids.decider: []
+Asa.Str.CoreAvoids.dictator: []
+Asa.Str.CoreAvoids.frozen: []
+Asa.Str.CoreAvoids.idle: []
+Asa.Str.CoreAvoids.imposed: []
+Asa.Str.CoreAvoids.memoryless: []
+Asa.Str.CoreAvoids.noAppears: []
+Asa.Str.CoreAvoids.noKeeps: []
+Asa.Str.CoreAvoids.noNegative: []
+Asa.Str.CoreAvoids.noPositive: []
+Asa.Str.CoreAvoids.noVanishes: []
+Asa.Str.CoreAvoids.ranking: []
+Asa.Str.CoreAvoids.replaceable: []
+Asa.Str.CoreAvoids.split: []
+Asa.Str.CoreAvoids.trap: []
+Asa.Str.Iso.refl: [propext, Quot.sound]
+Asa.Str.Iso.symm: [propext, Quot.sound]
+Asa.Str.Iso.trans: [propext, Quot.sound]
+Asa.Str.Off.symm: []
+Asa.Str.after.proof_1: []
+Asa.Str.after.proof_2: []
+Asa.Str.closed: []
+Asa.Str.core_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.core_rename: [propext, Quot.sound]
+Asa.Str.countP_lt: [propext, Quot.sound]
+Asa.Str.emergent_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.emergent_of_together: []
+Asa.Str.feedback_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.feedback_iff_contains_cycle: [propext, Quot.sound, Classical.choice]
+Asa.Str.feedback_of_many_arcs: [Classical.choice, propext, Quot.sound]
+Asa.Str.feedback_of_positive: []
+Asa.Str.fragile_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.history_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.holistic_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.holistic_of_linked: []
+Asa.Str.isSystem_everywhere: []
+Asa.Str.isSystem_iff_avoids: [Classical.choice, propext, Quot.sound]
+Asa.Str.isSystem_iso: [propext, Quot.sound]
+Asa.Str.isSystem_of_core: [Quot.sound, propext]
+Asa.Str.isSystem_rename: [propext, Quot.sound]
+Asa.Str.linked_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.live.eq_1: []
+Asa.Str.map_comp: [propext, Quot.sound]
+Asa.Str.map_id: [propext, Quot.sound]
+Asa.Str.mk.inj: []
+Asa.Str.mk.injEq: [propext]
+Asa.Str.mk.sizeOf_spec: []
+Asa.Str.next.eq_1: []
+Asa.Str.nonlinear_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.nonlinear_not_affine: []
+Asa.Str.purposeful_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.rename.eq_1: [propext, Quot.sound]
+Asa.Str.rename.proof_1: [propext, Quot.sound]
+Asa.Str.rename.proof_2: [propext, Quot.sound]
+Asa.Str.rename_symm: [propext, Quot.sound]
+Asa.Str.reset_forgets: [propext]
+Asa.Str.resists_iff: [Classical.choice, propext, Quot.sound]
+Asa.Str.run_adm: []
+Asa.Str.run_append: []
+Asa.Str.sel_cand: []
+Asa.Str.step.eq_1: []
+Asa.Str.together_iff: [Classical.choice, propext, Quot.sound]
+Asa.adm_T: [propext, Quot.sound]
+Asa.after_rename: [propext, Quot.sound]
+Asa.arc_T: [propext, Quot.sound]
+Asa.arcs.eq_1: []
+Asa.arcs.eq_2: []
+Asa.arcs.eq_def: []
+Asa.arcsTo.eq_1: []
+Asa.arcsTo.eq_2: []
+Asa.arcsTo.eq_def: []
+Asa.at_T: []
+Asa.avoidCycles_iff: []
+Asa.avoid_exact: [Classical.choice, propext, Quot.sound]
+Asa.closed_of_path: [propext, Quot.sound]
+Asa.comps: []
+Asa.cyclic_of_converging: [propext, Quot.sound]
+Asa.feedback_not_avoid: [propext]
+Asa.forb_attained: [propext, Quot.sound]
+Asa.forb_cycles: [Classical.choice, propext, Quot.sound]
+Asa.forb_le: [propext, Quot.sound]
+Asa.goal_T: [propext, Quot.sound]
+Asa.history_of_hysteresis: []
+Asa.ins: []
+Asa.large_T: []
+Asa.leaves_T: [propext, Quot.sound]
+Asa.link_T: [propext, Quot.sound]
+Asa.live_T: [propext, Quot.sound]
+Asa.loop_iff_cycle: [propext, Quot.sound, Classical.choice]
+Asa.mems: []
+Asa.next_T: [propext, Quot.sound]
+Asa.no_hysteresis_of_clock: []
+Asa.not_chaotic_of_converging: [propext, Quot.sound]
+Asa.not_diverging_of_cyclic: [propext, Quot.sound]
+Asa.off_T: []
+Asa.pairs.eq_1: []
+Asa.pairs.eq_2: []
+Asa.pairs_eq: [propext, Quot.sound]
+Asa.path_T: [propext, Quot.sound]
+Asa.path_of_walk: [propext, Quot.sound]
+Asa.ranking_of_avoid: [Classical.choice, propext, Quot.sound]
+Asa.run_T1: [propext, Quot.sound]
+Asa.run_T: [propext, Quot.sound]
+Asa.secondOrder_mono: []
+Asa.secondOrder_of_tight: []
+Asa.small_T: []
+Asa.stable_T: [propext, Quot.sound]
+Asa.states: [Quot.sound]
+Asa.step_T: [propext, Quot.sound]
+Asa.tight_or_loose: [Classical.choice, propext, Quot.sound]
+Asa.words: [propext, Quot.sound]
+Bool.toNat.eq_1: []
+cond.eq_1: []
+cond.eq_2: []
+AXIOM CHECK PASSED: 239 theorems, only propext, Classical.choice, Quot.sound
+structure Asa.Str (I V M U : Type) : Type
+number of parameters: 4
+fields:
+  Asa.Str.adm : (I → V) → M → Prop
+  Asa.Str.cand : (I → V) → M → U → (I → V) → Prop
+  Asa.Str.sel : (I → V) → M → U → I → V
+  Asa.Str.mem : (I → V) → M → U → M
+  Asa.Str.reset : U → Bool
+  Asa.Str.init : U → M
+  Asa.Str.goal : (I → V) → Prop
+  Asa.Str.sel_cand : ∀ (s : I → V) (m : M) (u : U),
+    self.adm s m →
+      self.cand s (if self.reset u = true then self.init u else m) u
+        (self.sel s (if self.reset u = true then self.init u else m) u)
+  Asa.Str.closed : ∀ (s : I → V) (m : M) (u : U),
+    self.adm s m →
+      self.adm (self.sel s (if self.reset u = true then self.init u else m) u)
+        (self.mem s (if self.reset u = true then self.init u else m) u)
+constructor:
+  Asa.Str.mk {I V M U : Type} (adm : (I → V) → M → Prop) (cand : (I → V) → M → U → (I → V) → Prop)
+    (sel : (I → V) → M → U → I → V) (mem : (I → V) → M → U → M) (reset : U → Bool) (init : U → M)
+    (goal : (I → V) → Prop)
+    (sel_cand :
+      ∀ (s : I → V) (m : M) (u : U),
+        adm s m → cand s (if reset u = true then init u else m) u (sel s (if reset u = true then init u else m) u))
+    (closed :
+      ∀ (s : I → V) (m : M) (u : U),
+        adm s m →
+          adm (sel s (if reset u = true then init u else m) u) (mem s (if reset u = true then init u else m) u)) :
+    Asa.Str I V M U
+structure Asa.Str.Core {I V M U : Type} (Y : Asa.Str I V M U) : Prop
+number of parameters: 5
+fields:
+  Asa.Str.Core.linked : Y.Linked
+  Asa.Str.Core.purposeful : Y.Purposeful
+  Asa.Str.Core.together : Y.Together
+  Asa.Str.Core.holistic : Y.Holistic
+  Asa.Str.Core.fragile : Y.Fragile
+  Asa.Str.Core.feedback : Y.Feedback
+  Asa.Str.Core.positive : Y.Positive
+  Asa.Str.Core.keeps : Y.Keeps
+  Asa.Str.Core.negative : Y.Negative
+  Asa.Str.Core.nonlinear : Y.Nonlinear
+  Asa.Str.Core.history : Y.History
+  Asa.Str.Core.resists : Y.Resists
+  Asa.Str.Core.appears : Y.Appears
+  Asa.Str.Core.vanishes : Y.Vanishes
+  Asa.Str.Core.emergent : Y.Emergent
+  Asa.Str.Core.undirected : Y.Undirected
+  Asa.Str.Core.restless : Y.Restless
+constructor:
+  Asa.Str.Core.mk {I V M U : Type} {Y : Asa.Str I V M U} (linked : Y.Linked) (purposeful : Y.Purposeful)
+    (together : Y.Together) (holistic : Y.Holistic) (fragile : Y.Fragile) (feedback : Y.Feedback)
+    (positive : Y.Positive) (keeps : Y.Keeps) (negative : Y.Negative) (nonlinear : Y.Nonlinear) (history : Y.History)
+    (resists : Y.Resists) (appears : Y.Appears) (vanishes : Y.Vanishes) (emergent : Y.Emergent)
+    (undirected : Y.Undirected) (restless : Y.Restless) : Y.Core
+def Asa.Str.after : {I V M U : Type} → Asa.Str I V M U → (I → V) × M → Asa.Str I V M U :=
+fun {I V M U} Y p =>
+  { adm := fun s m => ∃ w, Y.run p w = (s, m), cand := fun s m u s' => Y.cand s m u s' ∨ s' = Y.sel s m u, sel := Y.sel,
+    mem := Y.mem, reset := Y.reset, init := Y.init, goal := Y.goal, sel_cand := ⋯, closed := ⋯ }
+def Asa.Str.IsSystem : {I V M U : Type} → Asa.Str I V M U → Prop :=
+fun {I V M U} Y => (∃ s m, Y.adm s m) ∧ ∀ (s : I → V) (m : M), Y.adm s m → (Y.after (s, m)).Core
+structure Asa.Str.CoreAvoids {I V M U : Type} (Y : Asa.Str I V M U) : Prop
+number of parameters: 5
+fields:
+  Asa.Str.CoreAvoids.cut : ¬∃ A, Y.Cut A
+  Asa.Str.CoreAvoids.trap : ¬∃ T, Y.Trap T
+  Asa.Str.CoreAvoids.idle : ¬∃ i, Y.Idle i
+  Asa.Str.CoreAvoids.split : ¬∃ f, Y.Split f
+  Asa.Str.CoreAvoids.replaceable : ¬Y.Replaceable
+  Asa.Str.CoreAvoids.ranking : ¬∃ r, Y.Ranking r
+  Asa.Str.CoreAvoids.noPositive : ¬¬Y.Positive
+  Asa.Str.CoreAvoids.noKeeps : ¬¬Y.Keeps
+  Asa.Str.CoreAvoids.noNegative : ¬¬Y.Negative
+  Asa.Str.CoreAvoids.contextFree : ¬Y.ContextFree
+  Asa.Str.CoreAvoids.memoryless : ¬Y.Memoryless
+  Asa.Str.CoreAvoids.dictator : ¬∃ w, Y.Dictator w
+  Asa.Str.CoreAvoids.noAppears : ¬¬Y.Appears
+  Asa.Str.CoreAvoids.noVanishes : ¬¬Y.Vanishes
+  Asa.Str.CoreAvoids.decider : ¬∃ i g, Y.Decider i g
+  Asa.Str.CoreAvoids.imposed : ¬∃ w, Y.Imposed w
+  Asa.Str.CoreAvoids.frozen : ¬∃ p, Y.Frozen p
+constructor:
+  Asa.Str.CoreAvoids.mk {I V M U : Type} {Y : Asa.Str I V M U} (cut : ¬∃ A, Y.Cut A) (trap : ¬∃ T, Y.Trap T)
+    (idle : ¬∃ i, Y.Idle i) (split : ¬∃ f, Y.Split f) (replaceable : ¬Y.Replaceable) (ranking : ¬∃ r, Y.Ranking r)
+    (noPositive : ¬¬Y.Positive) (noKeeps : ¬¬Y.Keeps) (noNegative : ¬¬Y.Negative) (contextFree : ¬Y.ContextFree)
+    (memoryless : ¬Y.Memoryless) (dictator : ¬∃ w, Y.Dictator w) (noAppears : ¬¬Y.Appears) (noVanishes : ¬¬Y.Vanishes)
+    (decider : ¬∃ i g, Y.Decider i g) (imposed : ¬∃ w, Y.Imposed w) (frozen : ¬∃ p, Y.Frozen p) : Y.CoreAvoids
+def Asa.Str.Avoids : {I V M U : Type} → Asa.Str I V M U → Prop :=
+fun {I V M U} Y => (∃ s m, Y.adm s m) ∧ ∀ (s : I → V) (m : M), Y.adm s m → (Y.after (s, m)).CoreAvoids
+@Asa.Str.isSystem_iff_avoids : ∀ {I V M U : Type} (Y : Asa.Str I V M U) [inst : Nonempty V] (L : List I),
+  (∀ (i : I), i ∈ L) → (∃ i j, i ≠ j) → (Y.IsSystem ↔ Y.Avoids)
+@Asa.Str.feedback_iff_contains_cycle : ∀ {I V M U : Type} (Y : Asa.Str I V M U), Y.Feedback ↔ ¬Asa.AvoidCycles Y.Arc
+Asa.forb_cycles : ∀ (m : Nat),
+  (∀ (I : Type) (L : List I) (R : I → I → Prop),
+      (∀ (i : I), i ∈ L) → L.length = m → Asa.AvoidCycles R → 2 * Asa.arcCount R L ≤ m * (m - 1)) ∧
+    ∃ L R, (∀ (i : Fin m), i ∈ L) ∧ L.length = m ∧ Asa.AvoidCycles R ∧ 2 * Asa.arcCount R L = m * (m - 1)
+@Asa.Str.feedback_of_many_arcs : ∀ {I V M U : Type} (Y : Asa.Str I V M U) (L : List I),
+  (∀ (i : I), i ∈ L) → L.length * (L.length - 1) < 2 * Asa.arcCount Y.Arc L → Y.Feedback
+@Asa.Str.nonlinear_not_affine : ∀ {I V M U : Type} (Y : Asa.Str I V M U), Y.Nonlinear → ¬Y.Affine
+@Asa.Str.isSystem_everywhere : ∀ {I V M U : Type} (Y : Asa.Str I V M U),
+  Y.IsSystem → ∀ {s : I → V} {m : M}, Y.adm s m → ∀ (w : List U), (Y.after (Y.run (s, m) w)).Core
+Asa.avoid_exact : ∀ (C : (k : Nat) → (Fin k → Fin k → Prop) → Prop),
+  (∀ (k l : Nat) (P : Fin k → Fin k → Prop) (Q : Fin l → Fin l → Prop), Asa.Contains P Q → C l Q → C k P) →
+    ∀ (k : Nat) (R : Fin k → Fin k → Prop), C k R ↔ Asa.Avoid (fun l P => ¬C l P) R
+Asa.feedback_not_avoid : ¬∃ F, ∀ (k : Nat) (R : Fin k → Fin k → Prop), (∃ i, Asa.Path R i i) ↔ Asa.Avoid F R
+@Asa.Str.map_id : ∀ {I V M U : Type} (Y : Asa.Str I V M U), Asa.Str.map (Asa.Bij.id I) Y = Y
+@Asa.Str.map_comp : ∀ {I V M U J K : Type} (τ : Asa.Bij J K) (σ : Asa.Bij I J) (Y : Asa.Str I V M U),
+  Asa.Str.map (τ.comp σ) Y = Asa.Str.map τ (Asa.Str.map σ Y)
+@Asa.Str.isSystem_iso : ∀ {I V M U J W N X : Type} {Y : Asa.Str I V M U} {Z : Asa.Str J W N X},
+  Y.Iso Z → (Y.IsSystem ↔ Z.IsSystem)
+Asa.Example.isSystem : Asa.Example.Y.IsSystem
+Asa.Example.components_matter : (∀ (s : Asa.Example.St), Asa.Example.f' (Asa.Example.f s) = s) ∧
+  (∀ (s : Asa.Example.St), Asa.Example.f (Asa.Example.f' s) = s) ∧
+    (∀ (s : Asa.Example.St) (m : Fin 2) (u : Fin 3),
+        (Asa.Example.mk Asa.Example.f Asa.Example.f').next (Asa.Example.f s) m u =
+          Asa.Example.f (Asa.Example.Y.next s m u)) ∧
+      (∀ (s : Asa.Example.St),
+          (Asa.Example.mk Asa.Example.f Asa.Example.f').goal (Asa.Example.f s) ↔ Asa.Example.Y.goal s) ∧
+        Asa.Example.Y.IsSystem ∧ ¬(Asa.Example.mk Asa.Example.f Asa.Example.f').IsSystem
+@Asa.secondOrder_mono : ∀ {I : Type} {R R' : I → I → Prop},
+  Asa.Tighter R R' → ∀ {i j k : I}, Asa.SecondOrder R' i j k → Asa.SecondOrder R i j k
