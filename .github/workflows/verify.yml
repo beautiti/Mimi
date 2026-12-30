@@ -1,0 +1,31 @@
+# Spec SHA-256: f218075fb52b96cf87e523010c3a942354a84d39a5092f34564fbd52eb16506f
+name: verify
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools (pinned)
+        run: |
+          mkdir ~/t && cd ~/t
+          curl -fsSLo lean.zip https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.zip
+          echo "8eceac177fe2e2828f71add0d458e6a91187ce6d4f67d0f0364061b9e3dca59b  lean.zip" | sha256sum -c
+          unzip -q lean.zip
+          get() { git init -q $2; git -C $2 fetch -q --depth 1 https://github.com/$1/$2 $3; git -C $2 checkout -q FETCH_HEAD; }
+          get arminbiere cadical 601d873c26b9061c6f35a5a39d59a18ed175010e
+          get marijnheule drat-trim 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          get tanyongkiam cake_lpr 2f20b1486c7c22d9e78417c6e956004b3f0bf1f2
+          (cd cadical && ./configure && make -j4 >/dev/null)
+          (cd drat-trim && make drat-trim)
+          (cd cake_lpr && make cake_lpr)
+      - name: verify
+        run: |
+          export LEAN=~/t/lean-4.15.0-linux/bin/lean CADICAL=~/t/cadical/build/cadical DRAT=~/t/drat-trim/drat-trim CAKE=~/t/cake_lpr/cake_lpr
+          claude_sources/verify.sh out
+          { echo '```'; cat out/RUN.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: machine-output, path: out }
