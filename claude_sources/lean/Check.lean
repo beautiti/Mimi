@@ -10,10 +10,9 @@ run_cmd do
   for (c, info) in env.constants.map₁.toList do
     let some i := env.getModuleIdxFor? c | continue
     unless [`Definition, `Species, `Example, `Patterns].contains mods[i.toNat]! do continue
-    -- compiler stubs (`_elambda_1`, ...) are listed as bodiless constants; if a theorem used one, `collectAxioms` below would reject it
-    if info matches .axiomInfo _ then
-      if c.isInternal then continue
-      throwError "axiom declared: {c}"
+    -- skip compiler code (`_elambda_1`, `_cstage2`, ...); every theorem is checked with all that it depends on
+    if c.isInternal && !(info matches .thmInfo _) then continue
+    if info matches .axiomInfo _ then throwError "axiom declared: {c}"
     let ax ← liftCoreM (collectAxioms c)
     for a in ax do unless [``propext, ``Classical.choice, ``Quot.sound].contains a do throwError "{c} uses {a}"
     if info matches .thmInfo _ then
