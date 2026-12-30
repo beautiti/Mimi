@@ -1,0 +1,36 @@
+z checked: 1749 records, 23 theorems
+'S1_law' does not depend on any axioms
+'S2_law' does not depend on any axioms
+'S3_law' does not depend on any axioms
+'S4_law' does not depend on any axioms
+'S5_law' does not depend on any axioms
+'S6_law' does not depend on any axioms
+'S7_law' does not depend on any axioms
+'S8_law' does not depend on any axioms
+'S9_law' does not depend on any axioms
+'S10_law' does not depend on any axioms
+'S11_law' does not depend on any axioms
+'S11_0_z_ok' does not depend on any axioms
+'S11_1_z_ok' does not depend on any axioms
+'S11_2_z_ok' does not depend on any axioms
+'S11_3_z_ok' does not depend on any axioms
+'S11_4_z_ok' does not depend on any axioms
+'S11_5_z_ok' does not depend on any axioms
+'S11_6_z_ok' does not depend on any axioms
+'S11_7_z_ok' does not depend on any axioms
+'S11_8_z_ok' does not depend on any axioms
+'S11_9_z_ok' does not depend on any axioms
+'S11_10_z_ok' does not depend on any axioms
+'S11_11_z_ok' does not depend on any axioms
+'S11_12_z_ok' does not depend on any axioms
+'S11_13_z_ok' does not depend on any axioms
+'S11_14_z_ok' does not depend on any axioms
+'S11_15_z_ok' does not depend on any axioms
+'S11_16_z_ok' does not depend on any axioms
+'S11_17_z_ok' does not depend on any axioms
+'S11_in' does not depend on any axioms
+'S11_up' does not depend on any axioms
+'S11_seq' does not depend on any axioms
+'S11_ctr0' does not depend on any axioms
+'S11_ctr1' does not depend on any axioms
+exit 0

@@ -1,0 +1,5 @@
+CaDiCaL, is there an illegal record among all 4558: s SATISFIABLE
+record found: id 8316
+CaDiCaL, is there an illegal record among the 4557 accepted: s UNSATISFIABLE
+drat-trim on its proof: s VERIFIED
+cake_lpr on the certificate: s VERIFIED UNSAT

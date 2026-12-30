@@ -1,0 +1,29 @@
+Audit report of Tryy2, written by a script from the output of the installed checkers. 2026-12-30T23:36:21Z
+The checkers (Lean, CaDiCaL, drat-trim, cake_lpr) verify the computation. The scripts, this one included, were written by Claude ;
+no person and no agent has reviewed them. Not checked by Lean: the enumeration of all 13,983,816 six-sets (section 3-ENGINE).
+
+about SHA256SUMS a73136cf4510839ba9e1e015f98e241059ae394ce86c1a753a65092820da252b
+about RUN.log    865fdd6473cb7fd78257e27e54580aecd002902b8780525c1bb2c22947748113
+
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+cadical 3.1.1
+abfd72b88acc14d17a6c932ce4fef053991140156c159b60cdf01776c38aa8d6  cadical/build/cadical
+51e19e3d283a1673ca64eca8e8f9a7fac3359329106478b78cbe82e9d948372a  drat-trim/drat-trim
+aead83bc53323bac7f439467cdad0158cbedcff7781a8fc18ab37a7555ac8155  cake_lpr/cake_lpr
+
+gate ok: raw file and stage2 have the locked fingerprints
+gate ok: every file is listed and unchanged
+gate ok: chi_D rerun, output identical byte for byte
+gate ok: verify_answers rerun, output identical byte for byte
+GATE PASSED
+
+CaDiCaL, is there an illegal record among all 4558: s SATISFIABLE
+record found: id 8316
+CaDiCaL, is there an illegal record among the 4557 accepted: s UNSATISFIABLE
+drat-trim on its proof: s VERIFIED
+cake_lpr on the certificate: s VERIFIED UNSAT
+EXTERNAL CHECK PASSED: 171 different Lean theorems, no axioms ; certificate accepted by drat-trim and cake_lpr
+checker output identical byte for byte to external/out
+cake_lpr on the certificate in external/out: s VERIFIED UNSAT
+
+VERDICT: PASS

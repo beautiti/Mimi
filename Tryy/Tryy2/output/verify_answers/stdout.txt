@@ -1,0 +1,271 @@
+verify_answers_4558.py verify_answers
+sha256 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a jspreadsheet.xlsx
+sha256 fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e stage2_colex_formal.csv
+sha256 7bc7406737ace0e379edd66a2da7005438383f86609aa03366f304a3b81c565c DEFINITIONS_KIM2.md
+sha256 8b222e0ef784f46310ddb194a1bd8d765f64b9cb81386879ea129f410439dc4a SYSTEM_MAP_FORMAL.md
+
+[PASS] 0-INPUT | raw column names are ['Q', 'W', 'E', 'R', 'T', 'y', 'Abc']
+[PASS] 0-INPUT | every id and value cell of the raw file is a whole number
+[PASS] 0-INPUT | raw file holds 4558 records (expected 4558)
+[PASS] 0-INPUT | record ids are all different
+[PASS] 0-INPUT | stage2 has the same ids, dates and 7 values as the raw file, row by row
+[PASS] 0-INPUT | structure by the document dates == structure by the stage2 segment column, for every record
+[PASS] 0-INPUT | S1: 170 records, document says 170
+[PASS] 0-INPUT | S2: 3 records, document says 3
+[PASS] 0-INPUT | S3: 521 records, document says 521
+[PASS] 0-INPUT | S4: 230 records, document says 230
+[PASS] 0-INPUT | S5: 230 records, document says 230
+[PASS] 0-INPUT | S6: 147 records, document says 147
+[PASS] 0-INPUT | S7: 354 records, document says 354
+[PASS] 0-INPUT | S8: 384 records, document says 384
+[PASS] 0-INPUT | S9: 549 records, document says 549
+[PASS] 0-INPUT | S10: 221 records, document says 221
+[PASS] 0-INPUT | S11: 1749 records, document says 1749
+[PASS] 0-INPUT | N and K agree between the two documents and stage2, for every structure
+[PASS] 0-INPUT | law M1 in SYSTEM_MAP_FORMAL.md is the formula used here: k <= x_k <= N-6+k, k = 1..6
+[PASS] 0-INPUT | law M3 in SYSTEM_MAP_FORMAL.md is the formula used here: 1 <= C <= K
+[PASS] 0-INPUT | S1 Q: filter 1..34 in TABLE == the documents
+[PASS] 0-INPUT | S1 W: filter 2..35 in TABLE == the documents
+[PASS] 0-INPUT | S1 E: filter 3..36 in TABLE == the documents
+[PASS] 0-INPUT | S1 R: filter 4..37 in TABLE == the documents
+[PASS] 0-INPUT | S1 T: filter 5..38 in TABLE == the documents
+[PASS] 0-INPUT | S1 Y: filter 6..39 in TABLE == the documents
+[PASS] 0-INPUT | S1 Abc: filter 1..39 in TABLE == the documents
+[PASS] 0-INPUT | S1: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S2 Q: filter 1..31 in TABLE == the documents
+[PASS] 0-INPUT | S2 W: filter 2..32 in TABLE == the documents
+[PASS] 0-INPUT | S2 E: filter 3..33 in TABLE == the documents
+[PASS] 0-INPUT | S2 R: filter 4..34 in TABLE == the documents
+[PASS] 0-INPUT | S2 T: filter 5..35 in TABLE == the documents
+[PASS] 0-INPUT | S2 Y: filter 6..36 in TABLE == the documents
+[PASS] 0-INPUT | S2 Abc: filter 1..8 in TABLE == the documents
+[PASS] 0-INPUT | S2: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S3 Q: filter 1..34 in TABLE == the documents
+[PASS] 0-INPUT | S3 W: filter 2..35 in TABLE == the documents
+[PASS] 0-INPUT | S3 E: filter 3..36 in TABLE == the documents
+[PASS] 0-INPUT | S3 R: filter 4..37 in TABLE == the documents
+[PASS] 0-INPUT | S3 T: filter 5..38 in TABLE == the documents
+[PASS] 0-INPUT | S3 Y: filter 6..39 in TABLE == the documents
+[PASS] 0-INPUT | S3 Abc: filter 1..39 in TABLE == the documents
+[PASS] 0-INPUT | S3: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S4 Q: filter 1..35 in TABLE == the documents
+[PASS] 0-INPUT | S4 W: filter 2..36 in TABLE == the documents
+[PASS] 0-INPUT | S4 E: filter 3..37 in TABLE == the documents
+[PASS] 0-INPUT | S4 R: filter 4..38 in TABLE == the documents
+[PASS] 0-INPUT | S4 T: filter 5..39 in TABLE == the documents
+[PASS] 0-INPUT | S4 Y: filter 6..40 in TABLE == the documents
+[PASS] 0-INPUT | S4 Abc: filter 1..40 in TABLE == the documents
+[PASS] 0-INPUT | S4: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S5 Q: filter 1..37 in TABLE == the documents
+[PASS] 0-INPUT | S5 W: filter 2..38 in TABLE == the documents
+[PASS] 0-INPUT | S5 E: filter 3..39 in TABLE == the documents
+[PASS] 0-INPUT | S5 R: filter 4..40 in TABLE == the documents
+[PASS] 0-INPUT | S5 T: filter 5..41 in TABLE == the documents
+[PASS] 0-INPUT | S5 Y: filter 6..42 in TABLE == the documents
+[PASS] 0-INPUT | S5 Abc: filter 1..42 in TABLE == the documents
+[PASS] 0-INPUT | S5: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S6 Q: filter 1..40 in TABLE == the documents
+[PASS] 0-INPUT | S6 W: filter 2..41 in TABLE == the documents
+[PASS] 0-INPUT | S6 E: filter 3..42 in TABLE == the documents
+[PASS] 0-INPUT | S6 R: filter 4..43 in TABLE == the documents
+[PASS] 0-INPUT | S6 T: filter 5..44 in TABLE == the documents
+[PASS] 0-INPUT | S6 Y: filter 6..45 in TABLE == the documents
+[PASS] 0-INPUT | S6 Abc: filter 1..45 in TABLE == the documents
+[PASS] 0-INPUT | S6: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S7 Q: filter 1..44 in TABLE == the documents
+[PASS] 0-INPUT | S7 W: filter 2..45 in TABLE == the documents
+[PASS] 0-INPUT | S7 E: filter 3..46 in TABLE == the documents
+[PASS] 0-INPUT | S7 R: filter 4..47 in TABLE == the documents
+[PASS] 0-INPUT | S7 T: filter 5..48 in TABLE == the documents
+[PASS] 0-INPUT | S7 Y: filter 6..49 in TABLE == the documents
+[PASS] 0-INPUT | S7 Abc: filter 1..49 in TABLE == the documents
+[PASS] 0-INPUT | S7: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S8 Q: filter 1..40 in TABLE == the documents
+[PASS] 0-INPUT | S8 W: filter 2..41 in TABLE == the documents
+[PASS] 0-INPUT | S8 E: filter 3..42 in TABLE == the documents
+[PASS] 0-INPUT | S8 R: filter 4..43 in TABLE == the documents
+[PASS] 0-INPUT | S8 T: filter 5..44 in TABLE == the documents
+[PASS] 0-INPUT | S8 Y: filter 6..45 in TABLE == the documents
+[PASS] 0-INPUT | S8 Abc: filter 1..45 in TABLE == the documents
+[PASS] 0-INPUT | S8: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S9 Q: filter 1..29 in TABLE == the documents
+[PASS] 0-INPUT | S9 W: filter 2..30 in TABLE == the documents
+[PASS] 0-INPUT | S9 E: filter 3..31 in TABLE == the documents
+[PASS] 0-INPUT | S9 R: filter 4..32 in TABLE == the documents
+[PASS] 0-INPUT | S9 T: filter 5..33 in TABLE == the documents
+[PASS] 0-INPUT | S9 Y: filter 6..34 in TABLE == the documents
+[PASS] 0-INPUT | S9 Abc: filter 1..10 in TABLE == the documents
+[PASS] 0-INPUT | S9: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S10 Q: filter 1..32 in TABLE == the documents
+[PASS] 0-INPUT | S10 W: filter 2..33 in TABLE == the documents
+[PASS] 0-INPUT | S10 E: filter 3..34 in TABLE == the documents
+[PASS] 0-INPUT | S10 R: filter 4..35 in TABLE == the documents
+[PASS] 0-INPUT | S10 T: filter 5..36 in TABLE == the documents
+[PASS] 0-INPUT | S10 Y: filter 6..37 in TABLE == the documents
+[PASS] 0-INPUT | S10 Abc: filter 1..8 in TABLE == the documents
+[PASS] 0-INPUT | S10: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S11 Q: filter 1..32 in TABLE == the documents
+[PASS] 0-INPUT | S11 W: filter 2..33 in TABLE == the documents
+[PASS] 0-INPUT | S11 E: filter 3..34 in TABLE == the documents
+[PASS] 0-INPUT | S11 R: filter 4..35 in TABLE == the documents
+[PASS] 0-INPUT | S11 T: filter 5..36 in TABLE == the documents
+[PASS] 0-INPUT | S11 Y: filter 6..37 in TABLE == the documents
+[PASS] 0-INPUT | S11 Abc: filter 1..7 in TABLE == the documents
+[PASS] 0-INPUT | S11: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S1: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S1: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S2: Abc rule C<=W is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[NOTE] 0-INPUT | S2: SYSTEM_MAP_FORMAL.md law M4 gives no Abc rule for this structure
+[PASS] 0-INPUT | S3: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S3: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S4: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S4: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S5: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S5: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S6: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S6: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S7: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S7: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S8: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S8: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S9: Abc rule C<=T is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S9: Abc rule C<=T is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S10: Abc rule C<=R is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S10: Abc rule C<=R is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S11: Abc rule C<=R is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S11: Abc rule C<=R is the same in SYSTEM_MAP_FORMAL.md law M4
+
+[REJECTED] 1-CHI_D | id 8316 1983-04-19 S4 (6, 12, 13, 31, 34, 33, 14) : order T<Y broken: T=34, Y=33
+[VALUE] 1-CHI_D | records with all 7 cells inside the bounds of their structure: 4558 of 4558 ; outside: 0
+[VALUE] 1-CHI_D | records accepted by chi_D (bounds, order, Abc rule): 4557 of 4558 ; rejected: 1
+
+[VALUE] 4-ENCODE | records accepted by chi_D and encoded: 4557 of 4558 ; not encoded, because z is defined only on D: id [8316]
+
+[PASS] 3-ENGINE | enumerated list: strictly increasing in colex order, no repeats
+[PASS] 3-ENGINE | rank formula == position in the list, for all 13,983,816 six-sets of 1..49
+[PASS] 3-ENGINE | S1: 3,262,623 six-sets, document says 3,262,623 ; |D| = 127,242,297, document says 127,242,297
+[PASS] 3-ENGINE | S1: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 107,666,559, document says 107,666,559
+[PASS] 3-ENGINE | S2: 1,947,792 six-sets, document says 1,947,792 ; |D| = 15,582,336, document says 15,582,336
+[PASS] 3-ENGINE | S2: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 13,669,224, document says 13,669,224
+[PASS] 3-ENGINE | S3: 3,262,623 six-sets, document says 3,262,623 ; |D| = 127,242,297, document says 127,242,297
+[PASS] 3-ENGINE | S3: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 107,666,559, document says 107,666,559
+[PASS] 3-ENGINE | S4: 3,838,380 six-sets, document says 3,838,380 ; |D| = 153,535,200, document says 153,535,200
+[PASS] 3-ENGINE | S4: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 130,504,920, document says 130,504,920
+[PASS] 3-ENGINE | S5: 5,245,786 six-sets, document says 5,245,786 ; |D| = 220,323,012, document says 220,323,012
+[PASS] 3-ENGINE | S5: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 188,848,296, document says 188,848,296
+[PASS] 3-ENGINE | S6: 8,145,060 six-sets, document says 8,145,060 ; |D| = 366,527,700, document says 366,527,700
+[PASS] 3-ENGINE | S6: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 317,657,340, document says 317,657,340
+[PASS] 3-ENGINE | S7: 13,983,816 six-sets, document says 13,983,816 ; |D| = 685,206,984, document says 685,206,984
+[PASS] 3-ENGINE | S7: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 601,304,088, document says 601,304,088
+[PASS] 3-ENGINE | S8: 8,145,060 six-sets, document says 8,145,060 ; |D| = 366,527,700, document says 366,527,700
+[PASS] 3-ENGINE | S8: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 317,657,340, document says 317,657,340
+[PASS] 3-ENGINE | S9: 1,344,904 six-sets, document says 1,344,904 ; |D| = 13,449,040, document says 13,449,040
+[PASS] 3-ENGINE | S9: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 13,443,550, document says 13,443,550
+[PASS] 3-ENGINE | S10: 2,324,784 six-sets, document says 2,324,784 ; |D| = 18,598,272, document says 18,598,272
+[PASS] 3-ENGINE | S10: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 18,572,208, document says 18,572,208
+[PASS] 3-ENGINE | S11: 2,324,784 six-sets, document says 2,324,784 ; |D| = 16,273,488, document says 16,273,488
+[PASS] 3-ENGINE | S11: (six-set, Abc) pairs that satisfy the Abc rule, counted over the enumerated list by a formula: 16,263,286, document says 16,263,286
+
+[PASS] 4-ENCODE | S1: z_A == z_B in 170 of 170 accepted records
+[PASS] 4-ENCODE | S1: decode(z) gives the record back, by A and by B, in 170 of 170
+[PASS] 4-ENCODE | S1: decode(z+1) is the same by A and by B in 170 of 170
+[PASS] 4-ENCODE | S2: z_A == z_B in 3 of 3 accepted records
+[PASS] 4-ENCODE | S2: decode(z) gives the record back, by A and by B, in 3 of 3
+[PASS] 4-ENCODE | S2: decode(z+1) is the same by A and by B in 3 of 3
+[PASS] 4-ENCODE | S3: z_A == z_B in 521 of 521 accepted records
+[PASS] 4-ENCODE | S3: decode(z) gives the record back, by A and by B, in 521 of 521
+[PASS] 4-ENCODE | S3: decode(z+1) is the same by A and by B in 521 of 521
+[PASS] 4-ENCODE | S4: z_A == z_B in 229 of 229 accepted records
+[PASS] 4-ENCODE | S4: decode(z) gives the record back, by A and by B, in 229 of 229
+[PASS] 4-ENCODE | S4: decode(z+1) is the same by A and by B in 229 of 229
+[PASS] 4-ENCODE | S5: z_A == z_B in 230 of 230 accepted records
+[PASS] 4-ENCODE | S5: decode(z) gives the record back, by A and by B, in 230 of 230
+[PASS] 4-ENCODE | S5: decode(z+1) is the same by A and by B in 230 of 230
+[PASS] 4-ENCODE | S6: z_A == z_B in 147 of 147 accepted records
+[PASS] 4-ENCODE | S6: decode(z) gives the record back, by A and by B, in 147 of 147
+[PASS] 4-ENCODE | S6: decode(z+1) is the same by A and by B in 147 of 147
+[PASS] 4-ENCODE | S7: z_A == z_B in 354 of 354 accepted records
+[PASS] 4-ENCODE | S7: decode(z) gives the record back, by A and by B, in 354 of 354
+[PASS] 4-ENCODE | S7: decode(z+1) is the same by A and by B in 354 of 354
+[PASS] 4-ENCODE | S8: z_A == z_B in 384 of 384 accepted records
+[PASS] 4-ENCODE | S8: decode(z) gives the record back, by A and by B, in 384 of 384
+[PASS] 4-ENCODE | S8: decode(z+1) is the same by A and by B in 384 of 384
+[PASS] 4-ENCODE | S9: z_A == z_B in 549 of 549 accepted records
+[PASS] 4-ENCODE | S9: decode(z) gives the record back, by A and by B, in 549 of 549
+[PASS] 4-ENCODE | S9: decode(z+1) is the same by A and by B in 549 of 549
+[PASS] 4-ENCODE | S10: z_A == z_B in 221 of 221 accepted records
+[PASS] 4-ENCODE | S10: decode(z) gives the record back, by A and by B, in 221 of 221
+[PASS] 4-ENCODE | S10: decode(z+1) is the same by A and by B in 221 of 221
+[PASS] 4-ENCODE | S11: z_A == z_B in 1749 of 1749 accepted records
+[PASS] 4-ENCODE | S11: decode(z) gives the record back, by A and by B, in 1749 of 1749
+[PASS] 4-ENCODE | S11: decode(z+1) is the same by A and by B in 1749 of 1749
+
+[PASS] 5-SIEVE | S1: slacks are all >= 0 and sum to N-6 = 33, gaps sum to N-1 = 38, in 170 accepted records
+[PASS] 5-SIEVE | S1: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S1: Abc is one of Q..Y in 0 of 170 records
+[VALUE] 5-SIEVE | S1: z increases in 81 of 169 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S2: slacks are all >= 0 and sum to N-6 = 30, gaps sum to N-1 = 35, in 3 accepted records
+[PASS] 5-SIEVE | S2: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S2: Abc is one of Q..Y in 1 of 3 records
+[VALUE] 5-SIEVE | S2: z increases in 1 of 2 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S3: slacks are all >= 0 and sum to N-6 = 33, gaps sum to N-1 = 38, in 521 accepted records
+[PASS] 5-SIEVE | S3: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S3: Abc is one of Q..Y in 0 of 521 records
+[VALUE] 5-SIEVE | S3: z increases in 239 of 520 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S4: slacks are all >= 0 and sum to N-6 = 34, gaps sum to N-1 = 39, in 229 accepted records
+[PASS] 5-SIEVE | S4: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S4: Abc is one of Q..Y in 0 of 230 records
+[VALUE] 5-SIEVE | S4: z increases in 115 of 228 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S5: slacks are all >= 0 and sum to N-6 = 36, gaps sum to N-1 = 41, in 230 accepted records
+[PASS] 5-SIEVE | S5: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S5: Abc is one of Q..Y in 0 of 230 records
+[VALUE] 5-SIEVE | S5: z increases in 113 of 229 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S6: slacks are all >= 0 and sum to N-6 = 39, gaps sum to N-1 = 44, in 147 accepted records
+[PASS] 5-SIEVE | S6: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S6: Abc is one of Q..Y in 0 of 147 records
+[VALUE] 5-SIEVE | S6: z increases in 75 of 146 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S7: slacks are all >= 0 and sum to N-6 = 43, gaps sum to N-1 = 48, in 354 accepted records
+[PASS] 5-SIEVE | S7: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S7: Abc is one of Q..Y in 0 of 354 records
+[VALUE] 5-SIEVE | S7: z increases in 181 of 353 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S8: slacks are all >= 0 and sum to N-6 = 39, gaps sum to N-1 = 44, in 384 accepted records
+[PASS] 5-SIEVE | S8: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S8: Abc is one of Q..Y in 0 of 384 records
+[VALUE] 5-SIEVE | S8: z increases in 197 of 383 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S9: slacks are all >= 0 and sum to N-6 = 28, gaps sum to N-1 = 33, in 549 accepted records
+[PASS] 5-SIEVE | S9: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S9: Abc is one of Q..Y in 95 of 549 records
+[VALUE] 5-SIEVE | S9: z increases in 271 of 548 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S10: slacks are all >= 0 and sum to N-6 = 31, gaps sum to N-1 = 36, in 221 accepted records
+[PASS] 5-SIEVE | S10: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S10: Abc is one of Q..Y in 54 of 221 records
+[VALUE] 5-SIEVE | S10: z increases in 109 of 220 consecutive accepted records, raw file order
+[PASS] 5-SIEVE | S11: slacks are all >= 0 and sum to N-6 = 31, gaps sum to N-1 = 36, in 1749 accepted records
+[PASS] 5-SIEVE | S11: Abc equals at most one of Q..Y in every record
+[VALUE] 5-SIEVE | S11: Abc is one of Q..Y in 294 of 1749 records
+[VALUE] 5-SIEVE | S11: z increases in 856 of 1748 consecutive accepted records, raw file order
+
+[PASS] 6-COUNTER | S1: points #171..#184 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S1: #171 is z=206 (1, 3, 4, 5, 6, 7, 12) ; #184 is z=219 (1, 3, 4, 5, 6, 7, 25)
+[PASS] 6-COUNTER | S2: points #4..#17 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S2: #4 is z=9 (1, 2, 3, 4, 5, 7, 2) ; #17 is z=56 (1, 2, 3, 4, 5, 8, 1)
+[PASS] 6-COUNTER | S3: points #522..#535 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S3: #522 is z=617 (1, 2, 4, 5, 7, 8, 33) ; #535 is z=636 (1, 3, 4, 5, 7, 8, 13)
+[PASS] 6-COUNTER | S4: points #231..#244 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S4: #231 is z=272 (2, 3, 4, 5, 6, 7, 33) ; #244 is z=291 (1, 2, 3, 4, 5, 8, 12)
+[PASS] 6-COUNTER | S5: points #231..#244 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S5: #231 is z=272 (2, 3, 4, 5, 6, 7, 21) ; #244 is z=285 (2, 3, 4, 5, 6, 7, 34)
+[PASS] 6-COUNTER | S6: points #148..#161 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S6: #148 is z=171 (1, 2, 3, 5, 6, 7, 37) ; #161 is z=190 (1, 2, 4, 5, 6, 7, 11)
+[PASS] 6-COUNTER | S7: points #355..#368 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S7: #355 is z=408 (1, 2, 3, 4, 6, 8, 17) ; #368 is z=421 (1, 2, 3, 4, 6, 8, 30)
+[PASS] 6-COUNTER | S8: points #385..#398 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S8: #385 is z=444 (1, 2, 3, 5, 6, 8, 40) ; #398 is z=463 (1, 2, 4, 5, 6, 8, 14)
+[PASS] 6-COUNTER | S9: points #550..#563 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S9: #550 is z=775 (1, 4, 6, 7, 8, 9, 6) ; #563 is z=792 (3, 4, 6, 7, 8, 9, 3)
+[PASS] 6-COUNTER | S10: points #222..#235 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S10: #222 is z=345 (1, 2, 5, 6, 7, 9, 2) ; #235 is z=362 (2, 3, 5, 6, 7, 9, 3)
+[PASS] 6-COUNTER | S11: points #1750..#1763 accepted by chi_D, counting from z=0, are the same by A and by B
+[VALUE] 6-COUNTER | S11: #1750 is z=2011 (2, 3, 5, 7, 9, 11, 3) ; #1763 is z=2024 (2, 4, 5, 7, 9, 11, 2)
+
+TOTAL: 219 checks, 219 PASS, 0 FAIL.

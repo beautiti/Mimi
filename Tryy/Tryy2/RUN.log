@@ -1,0 +1,103 @@
+cd /home/user/Mimi/Tryy/Tryy2
++ cd /home/user/Mimi/Tryy/Tryy2
+set -euo pipefail
++ set -euo pipefail
+export TZ=UTC PYTHONDONTWRITEBYTECODE=1
++ export TZ=UTC PYTHONDONTWRITEBYTECODE=1
++ TZ=UTC
++ PYTHONDONTWRITEBYTECODE=1
+date -u +%FT%TZ
++ date -u +%FT%TZ
+2026-12-30T23:35:09Z
+python3 --version
++ python3 --version
+Python 3.13.18
+python3 -I -c 'import numpy,openpyxl; print("numpy",numpy.__version__,"openpyxl",openpyxl.__version__)'
++ python3 -I -c 'import numpy,openpyxl; print("numpy",numpy.__version__,"openpyxl",openpyxl.__version__)'
+numpy 2.5.3 openpyxl 3.1.5
+M=/home/user/mor
++ M=/home/user/mor
+git -C $M rev-parse origin/Kim
++ git -C /home/user/mor rev-parse origin/Kim
+f21596295e4a2640e06ada95c2a878c0f7c37424
+git -C $M ls-tree origin/Kim DEFINITIONS_KIM2.md branch_docs/Mor99/titi2/angel33/formal_map/SYSTEM_MAP_FORMAL.md analysis_scripts/raw/jspreadsheet.xlsx analysis_scripts/stage2_formal/stage2_colex_formal.csv
++ git -C /home/user/mor ls-tree origin/Kim DEFINITIONS_KIM2.md branch_docs/Mor99/titi2/angel33/formal_map/SYSTEM_MAP_FORMAL.md analysis_scripts/raw/jspreadsheet.xlsx analysis_scripts/stage2_formal/stage2_colex_formal.csv
+100644 blob 74de84f6e716a45f122029ef01c21f2e74c01359	DEFINITIONS_KIM2.md
+100644 blob cd3e22b4e72c5bf6d070eea1030786a122d5293d	analysis_scripts/raw/jspreadsheet.xlsx
+100644 blob 0f178b7a6f6a11b8551c9da911ec0a8b782aac15	analysis_scripts/stage2_formal/stage2_colex_formal.csv
+100644 blob 8b75fc0afa1d674ceeef8e9a71dc533465e0cbd9	branch_docs/Mor99/titi2/angel33/formal_map/SYSTEM_MAP_FORMAL.md
+git -C $M show origin/Kim:DEFINITIONS_KIM2.md > input/DEFINITIONS_KIM2.md
++ git -C /home/user/mor show origin/Kim:DEFINITIONS_KIM2.md
+git -C $M show origin/Kim:branch_docs/Mor99/titi2/angel33/formal_map/SYSTEM_MAP_FORMAL.md > input/SYSTEM_MAP_FORMAL.md
++ git -C /home/user/mor show origin/Kim:branch_docs/Mor99/titi2/angel33/formal_map/SYSTEM_MAP_FORMAL.md
+git -C $M show origin/Kim:analysis_scripts/raw/jspreadsheet.xlsx | cmp - ../input/jspreadsheet.xlsx && echo RAW_IDENTICAL_TO_GIT
++ git -C /home/user/mor show origin/Kim:analysis_scripts/raw/jspreadsheet.xlsx
++ cmp - ../input/jspreadsheet.xlsx
++ echo RAW_IDENTICAL_TO_GIT
+RAW_IDENTICAL_TO_GIT
+git -C $M show origin/Kim:analysis_scripts/stage2_formal/stage2_colex_formal.csv | cmp - ../input/stage2_colex_formal.csv && echo STAGE2_IDENTICAL_TO_GIT
++ git -C /home/user/mor show origin/Kim:analysis_scripts/stage2_formal/stage2_colex_formal.csv
++ cmp - ../input/stage2_colex_formal.csv
++ echo STAGE2_IDENTICAL_TO_GIT
+STAGE2_IDENTICAL_TO_GIT
+sha256sum verify_answers_4558.py gate.sh external/*.* input/* ../input/jspreadsheet.xlsx ../input/stage2_colex_formal.csv
++ sha256sum verify_answers_4558.py gate.sh external/audit.sh external/check.sh external/gen_cnf_chi_D.py external/gen_lean_chi_D.py external/gen_lean_verify_answers.py input/DEFINITIONS_KIM2.md input/SYSTEM_MAP_FORMAL.md ../input/jspreadsheet.xlsx ../input/stage2_colex_formal.csv
+c7e410aad70bcab88d2103d39c3d9ce5837545fa60e21394ef00b7603c851e1e  verify_answers_4558.py
+1c34fe27ab73b84abc271997a363c27f1a802dccbbef898e839700125f9131e8  gate.sh
+0adf190fadcd61e42b143b558243c1a3b0422e0718422e63e182eed2d9ad9a89  external/audit.sh
+e6f9dd1b73789461a900c89433fa0e6f79382121f3ad88a49bd09f7b67db855e  external/check.sh
+82ebf432d4c718d906308f78eba1ffb401f12fa6d5cd56ce8a221dcd26bc6d9f  external/gen_cnf_chi_D.py
+c7cb6918f1f390dee510e150bcb73ef6afe0fa31de883da0f57538f842bf5eeb  external/gen_lean_chi_D.py
+3a3f358588978555805f908d366f9ee28d7e10c185b8443512b98ae3677c48f8  external/gen_lean_verify_answers.py
+7bc7406737ace0e379edd66a2da7005438383f86609aa03366f304a3b81c565c  input/DEFINITIONS_KIM2.md
+8b222e0ef784f46310ddb194a1bd8d765f64b9cb81386879ea129f410439dc4a  input/SYSTEM_MAP_FORMAL.md
+92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a  ../input/jspreadsheet.xlsx
+fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e  ../input/stage2_colex_formal.csv
+rc=0; python3 -I verify_answers_4558.py chi_D ../input/jspreadsheet.xlsx ../input/stage2_colex_formal.csv input/DEFINITIONS_KIM2.md input/SYSTEM_MAP_FORMAL.md output/chi_D > output/chi_D/stdout.txt 2> output/chi_D/stderr.txt || rc=$?
++ rc=0
++ python3 -I verify_answers_4558.py chi_D ../input/jspreadsheet.xlsx ../input/stage2_colex_formal.csv input/DEFINITIONS_KIM2.md input/SYSTEM_MAP_FORMAL.md output/chi_D
++ rc=1
+echo $rc > output/chi_D/exitcode.txt
++ echo 1
+[ $rc -le 1 ]
++ '[' 1 -le 1 ']'
+grep -E 'FAIL|REJECTED|TOTAL' output/chi_D/stdout.txt
++ grep -E 'FAIL|REJECTED|TOTAL' output/chi_D/stdout.txt
+[REJECTED] 1-CHI_D | id 8316 1983-04-19 S4 (6, 12, 13, 31, 34, 33, 14) : order T<Y broken: T=34, Y=33
+[FAIL] 1-CHI_D | S4 T<Y: 229 of 230
+[FAIL] 1-CHI_D | S4 chi_D accepts 229 of 230
+[FAIL] 1-CHI_D | ALL: chi_D accepts 4557 of 4558
+TOTAL: 284 checks, 281 PASS, 3 FAIL.
+rc=0; python3 -I verify_answers_4558.py verify_answers ../input/jspreadsheet.xlsx ../input/stage2_colex_formal.csv input/DEFINITIONS_KIM2.md input/SYSTEM_MAP_FORMAL.md output/verify_answers > output/verify_answers/stdout.txt 2> output/verify_answers/stderr.txt || rc=$?
++ rc=0
++ python3 -I verify_answers_4558.py verify_answers ../input/jspreadsheet.xlsx ../input/stage2_colex_formal.csv input/DEFINITIONS_KIM2.md input/SYSTEM_MAP_FORMAL.md output/verify_answers
+echo $rc > output/verify_answers/exitcode.txt
++ echo 0
+[ $rc -le 1 ]
++ '[' 0 -le 1 ']'
+grep -E 'FAIL|TOTAL' output/verify_answers/stdout.txt
++ grep -E 'FAIL|TOTAL' output/verify_answers/stdout.txt
+TOTAL: 219 checks, 219 PASS, 0 FAIL.
+bash external/check.sh external/out
++ bash external/check.sh external/out
+CaDiCaL, is there an illegal record among all 4558: s SATISFIABLE
+record found: id 8316
+CaDiCaL, is there an illegal record among the 4557 accepted: s UNSATISFIABLE
+drat-trim on its proof: s VERIFIED
+cake_lpr on the certificate: s VERIFIED UNSAT
+EXTERNAL CHECK PASSED: 171 different Lean theorems, no axioms ; certificate accepted by drat-trim and cake_lpr
+find . -type f ! -name SHA256SUMS ! -name RUN.log ! -name AUDIT.txt | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
++ find . -type f '!' -name SHA256SUMS '!' -name RUN.log '!' -name AUDIT.txt
++ LC_ALL=C
++ sort
++ xargs sha256sum
+bash gate.sh . noaudit
++ bash gate.sh . noaudit
+gate ok: raw file and stage2 have the locked fingerprints
+gate ok: every file is listed and unchanged
+gate ok: chi_D rerun, output identical byte for byte
+gate ok: verify_answers rerun, output identical byte for byte
+GATE PASSED
+date -u +%FT%TZ
++ date -u +%FT%TZ
+2026-12-30T23:36:18Z

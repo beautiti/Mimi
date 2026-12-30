@@ -1,0 +1,298 @@
+verify_answers_4558.py chi_D
+sha256 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a jspreadsheet.xlsx
+sha256 fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e stage2_colex_formal.csv
+sha256 7bc7406737ace0e379edd66a2da7005438383f86609aa03366f304a3b81c565c DEFINITIONS_KIM2.md
+sha256 8b222e0ef784f46310ddb194a1bd8d765f64b9cb81386879ea129f410439dc4a SYSTEM_MAP_FORMAL.md
+
+[PASS] 0-INPUT | raw column names are ['Q', 'W', 'E', 'R', 'T', 'y', 'Abc']
+[PASS] 0-INPUT | every id and value cell of the raw file is a whole number
+[PASS] 0-INPUT | raw file holds 4558 records (expected 4558)
+[PASS] 0-INPUT | record ids are all different
+[PASS] 0-INPUT | stage2 has the same ids, dates and 7 values as the raw file, row by row
+[PASS] 0-INPUT | structure by the document dates == structure by the stage2 segment column, for every record
+[PASS] 0-INPUT | S1: 170 records, document says 170
+[PASS] 0-INPUT | S2: 3 records, document says 3
+[PASS] 0-INPUT | S3: 521 records, document says 521
+[PASS] 0-INPUT | S4: 230 records, document says 230
+[PASS] 0-INPUT | S5: 230 records, document says 230
+[PASS] 0-INPUT | S6: 147 records, document says 147
+[PASS] 0-INPUT | S7: 354 records, document says 354
+[PASS] 0-INPUT | S8: 384 records, document says 384
+[PASS] 0-INPUT | S9: 549 records, document says 549
+[PASS] 0-INPUT | S10: 221 records, document says 221
+[PASS] 0-INPUT | S11: 1749 records, document says 1749
+[PASS] 0-INPUT | N and K agree between the two documents and stage2, for every structure
+[PASS] 0-INPUT | law M1 in SYSTEM_MAP_FORMAL.md is the formula used here: k <= x_k <= N-6+k, k = 1..6
+[PASS] 0-INPUT | law M3 in SYSTEM_MAP_FORMAL.md is the formula used here: 1 <= C <= K
+[PASS] 0-INPUT | S1 Q: filter 1..34 in TABLE == the documents
+[PASS] 0-INPUT | S1 W: filter 2..35 in TABLE == the documents
+[PASS] 0-INPUT | S1 E: filter 3..36 in TABLE == the documents
+[PASS] 0-INPUT | S1 R: filter 4..37 in TABLE == the documents
+[PASS] 0-INPUT | S1 T: filter 5..38 in TABLE == the documents
+[PASS] 0-INPUT | S1 Y: filter 6..39 in TABLE == the documents
+[PASS] 0-INPUT | S1 Abc: filter 1..39 in TABLE == the documents
+[PASS] 0-INPUT | S1: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S2 Q: filter 1..31 in TABLE == the documents
+[PASS] 0-INPUT | S2 W: filter 2..32 in TABLE == the documents
+[PASS] 0-INPUT | S2 E: filter 3..33 in TABLE == the documents
+[PASS] 0-INPUT | S2 R: filter 4..34 in TABLE == the documents
+[PASS] 0-INPUT | S2 T: filter 5..35 in TABLE == the documents
+[PASS] 0-INPUT | S2 Y: filter 6..36 in TABLE == the documents
+[PASS] 0-INPUT | S2 Abc: filter 1..8 in TABLE == the documents
+[PASS] 0-INPUT | S2: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S3 Q: filter 1..34 in TABLE == the documents
+[PASS] 0-INPUT | S3 W: filter 2..35 in TABLE == the documents
+[PASS] 0-INPUT | S3 E: filter 3..36 in TABLE == the documents
+[PASS] 0-INPUT | S3 R: filter 4..37 in TABLE == the documents
+[PASS] 0-INPUT | S3 T: filter 5..38 in TABLE == the documents
+[PASS] 0-INPUT | S3 Y: filter 6..39 in TABLE == the documents
+[PASS] 0-INPUT | S3 Abc: filter 1..39 in TABLE == the documents
+[PASS] 0-INPUT | S3: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S4 Q: filter 1..35 in TABLE == the documents
+[PASS] 0-INPUT | S4 W: filter 2..36 in TABLE == the documents
+[PASS] 0-INPUT | S4 E: filter 3..37 in TABLE == the documents
+[PASS] 0-INPUT | S4 R: filter 4..38 in TABLE == the documents
+[PASS] 0-INPUT | S4 T: filter 5..39 in TABLE == the documents
+[PASS] 0-INPUT | S4 Y: filter 6..40 in TABLE == the documents
+[PASS] 0-INPUT | S4 Abc: filter 1..40 in TABLE == the documents
+[PASS] 0-INPUT | S4: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S5 Q: filter 1..37 in TABLE == the documents
+[PASS] 0-INPUT | S5 W: filter 2..38 in TABLE == the documents
+[PASS] 0-INPUT | S5 E: filter 3..39 in TABLE == the documents
+[PASS] 0-INPUT | S5 R: filter 4..40 in TABLE == the documents
+[PASS] 0-INPUT | S5 T: filter 5..41 in TABLE == the documents
+[PASS] 0-INPUT | S5 Y: filter 6..42 in TABLE == the documents
+[PASS] 0-INPUT | S5 Abc: filter 1..42 in TABLE == the documents
+[PASS] 0-INPUT | S5: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S6 Q: filter 1..40 in TABLE == the documents
+[PASS] 0-INPUT | S6 W: filter 2..41 in TABLE == the documents
+[PASS] 0-INPUT | S6 E: filter 3..42 in TABLE == the documents
+[PASS] 0-INPUT | S6 R: filter 4..43 in TABLE == the documents
+[PASS] 0-INPUT | S6 T: filter 5..44 in TABLE == the documents
+[PASS] 0-INPUT | S6 Y: filter 6..45 in TABLE == the documents
+[PASS] 0-INPUT | S6 Abc: filter 1..45 in TABLE == the documents
+[PASS] 0-INPUT | S6: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S7 Q: filter 1..44 in TABLE == the documents
+[PASS] 0-INPUT | S7 W: filter 2..45 in TABLE == the documents
+[PASS] 0-INPUT | S7 E: filter 3..46 in TABLE == the documents
+[PASS] 0-INPUT | S7 R: filter 4..47 in TABLE == the documents
+[PASS] 0-INPUT | S7 T: filter 5..48 in TABLE == the documents
+[PASS] 0-INPUT | S7 Y: filter 6..49 in TABLE == the documents
+[PASS] 0-INPUT | S7 Abc: filter 1..49 in TABLE == the documents
+[PASS] 0-INPUT | S7: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S8 Q: filter 1..40 in TABLE == the documents
+[PASS] 0-INPUT | S8 W: filter 2..41 in TABLE == the documents
+[PASS] 0-INPUT | S8 E: filter 3..42 in TABLE == the documents
+[PASS] 0-INPUT | S8 R: filter 4..43 in TABLE == the documents
+[PASS] 0-INPUT | S8 T: filter 5..44 in TABLE == the documents
+[PASS] 0-INPUT | S8 Y: filter 6..45 in TABLE == the documents
+[PASS] 0-INPUT | S8 Abc: filter 1..45 in TABLE == the documents
+[PASS] 0-INPUT | S8: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S9 Q: filter 1..29 in TABLE == the documents
+[PASS] 0-INPUT | S9 W: filter 2..30 in TABLE == the documents
+[PASS] 0-INPUT | S9 E: filter 3..31 in TABLE == the documents
+[PASS] 0-INPUT | S9 R: filter 4..32 in TABLE == the documents
+[PASS] 0-INPUT | S9 T: filter 5..33 in TABLE == the documents
+[PASS] 0-INPUT | S9 Y: filter 6..34 in TABLE == the documents
+[PASS] 0-INPUT | S9 Abc: filter 1..10 in TABLE == the documents
+[PASS] 0-INPUT | S9: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S10 Q: filter 1..32 in TABLE == the documents
+[PASS] 0-INPUT | S10 W: filter 2..33 in TABLE == the documents
+[PASS] 0-INPUT | S10 E: filter 3..34 in TABLE == the documents
+[PASS] 0-INPUT | S10 R: filter 4..35 in TABLE == the documents
+[PASS] 0-INPUT | S10 T: filter 5..36 in TABLE == the documents
+[PASS] 0-INPUT | S10 Y: filter 6..37 in TABLE == the documents
+[PASS] 0-INPUT | S10 Abc: filter 1..8 in TABLE == the documents
+[PASS] 0-INPUT | S10: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S11 Q: filter 1..32 in TABLE == the documents
+[PASS] 0-INPUT | S11 W: filter 2..33 in TABLE == the documents
+[PASS] 0-INPUT | S11 E: filter 3..34 in TABLE == the documents
+[PASS] 0-INPUT | S11 R: filter 4..35 in TABLE == the documents
+[PASS] 0-INPUT | S11 T: filter 5..36 in TABLE == the documents
+[PASS] 0-INPUT | S11 Y: filter 6..37 in TABLE == the documents
+[PASS] 0-INPUT | S11 Abc: filter 1..7 in TABLE == the documents
+[PASS] 0-INPUT | S11: number of records and Abc rule in TABLE == the documents
+[PASS] 0-INPUT | S1: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S1: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S2: Abc rule C<=W is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[NOTE] 0-INPUT | S2: SYSTEM_MAP_FORMAL.md law M4 gives no Abc rule for this structure
+[PASS] 0-INPUT | S3: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S3: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S4: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S4: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S5: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S5: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S6: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S6: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S7: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S7: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S8: Abc rule C notin x is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S8: Abc rule C notin x is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S9: Abc rule C<=T is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S9: Abc rule C<=T is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S10: Abc rule C<=R is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S10: Abc rule C<=R is the same in SYSTEM_MAP_FORMAL.md law M4
+[PASS] 0-INPUT | S11: Abc rule C<=R is the same in DEFINITIONS_KIM2.md 6a and 10.2
+[PASS] 0-INPUT | S11: Abc rule C<=R is the same in SYSTEM_MAP_FORMAL.md law M4
+
+[REJECTED] 1-CHI_D | id 8316 1983-04-19 S4 (6, 12, 13, 31, 34, 33, 14) : order T<Y broken: T=34, Y=33
+[VALUE] 1-CHI_D | records with all 7 cells inside the bounds of their structure: 4558 of 4558 ; outside: 0
+[VALUE] 1-CHI_D | records accepted by chi_D (bounds, order, Abc rule): 4557 of 4558 ; rejected: 1
+
+[PASS] 1-CHI_D | S1 Q: 170 of 170 inside 1..34 ; below 0 ; above 0
+[PASS] 1-CHI_D | S1 W: 170 of 170 inside 2..35 ; below 0 ; above 0
+[PASS] 1-CHI_D | S1 E: 170 of 170 inside 3..36 ; below 0 ; above 0
+[PASS] 1-CHI_D | S1 R: 170 of 170 inside 4..37 ; below 0 ; above 0
+[PASS] 1-CHI_D | S1 T: 170 of 170 inside 5..38 ; below 0 ; above 0
+[PASS] 1-CHI_D | S1 Y: 170 of 170 inside 6..39 ; below 0 ; above 0
+[PASS] 1-CHI_D | S1 Abc: 170 of 170 inside 1..39 ; below 0 ; above 0
+[PASS] 1-CHI_D | S1 Q<W: 170 of 170
+[PASS] 1-CHI_D | S1 W<E: 170 of 170
+[PASS] 1-CHI_D | S1 E<R: 170 of 170
+[PASS] 1-CHI_D | S1 R<T: 170 of 170
+[PASS] 1-CHI_D | S1 T<Y: 170 of 170
+[PASS] 1-CHI_D | S1 Abc rule C notin x: 170 of 170
+[PASS] 1-CHI_D | S1 chi_D accepts 170 of 170
+[PASS] 1-CHI_D | S2 Q: 3 of 3 inside 1..31 ; below 0 ; above 0
+[PASS] 1-CHI_D | S2 W: 3 of 3 inside 2..32 ; below 0 ; above 0
+[PASS] 1-CHI_D | S2 E: 3 of 3 inside 3..33 ; below 0 ; above 0
+[PASS] 1-CHI_D | S2 R: 3 of 3 inside 4..34 ; below 0 ; above 0
+[PASS] 1-CHI_D | S2 T: 3 of 3 inside 5..35 ; below 0 ; above 0
+[PASS] 1-CHI_D | S2 Y: 3 of 3 inside 6..36 ; below 0 ; above 0
+[PASS] 1-CHI_D | S2 Abc: 3 of 3 inside 1..8 ; below 0 ; above 0
+[PASS] 1-CHI_D | S2 Q<W: 3 of 3
+[PASS] 1-CHI_D | S2 W<E: 3 of 3
+[PASS] 1-CHI_D | S2 E<R: 3 of 3
+[PASS] 1-CHI_D | S2 R<T: 3 of 3
+[PASS] 1-CHI_D | S2 T<Y: 3 of 3
+[PASS] 1-CHI_D | S2 Abc rule C<=W: 3 of 3
+[PASS] 1-CHI_D | S2 chi_D accepts 3 of 3
+[PASS] 1-CHI_D | S3 Q: 521 of 521 inside 1..34 ; below 0 ; above 0
+[PASS] 1-CHI_D | S3 W: 521 of 521 inside 2..35 ; below 0 ; above 0
+[PASS] 1-CHI_D | S3 E: 521 of 521 inside 3..36 ; below 0 ; above 0
+[PASS] 1-CHI_D | S3 R: 521 of 521 inside 4..37 ; below 0 ; above 0
+[PASS] 1-CHI_D | S3 T: 521 of 521 inside 5..38 ; below 0 ; above 0
+[PASS] 1-CHI_D | S3 Y: 521 of 521 inside 6..39 ; below 0 ; above 0
+[PASS] 1-CHI_D | S3 Abc: 521 of 521 inside 1..39 ; below 0 ; above 0
+[PASS] 1-CHI_D | S3 Q<W: 521 of 521
+[PASS] 1-CHI_D | S3 W<E: 521 of 521
+[PASS] 1-CHI_D | S3 E<R: 521 of 521
+[PASS] 1-CHI_D | S3 R<T: 521 of 521
+[PASS] 1-CHI_D | S3 T<Y: 521 of 521
+[PASS] 1-CHI_D | S3 Abc rule C notin x: 521 of 521
+[PASS] 1-CHI_D | S3 chi_D accepts 521 of 521
+[PASS] 1-CHI_D | S4 Q: 230 of 230 inside 1..35 ; below 0 ; above 0
+[PASS] 1-CHI_D | S4 W: 230 of 230 inside 2..36 ; below 0 ; above 0
+[PASS] 1-CHI_D | S4 E: 230 of 230 inside 3..37 ; below 0 ; above 0
+[PASS] 1-CHI_D | S4 R: 230 of 230 inside 4..38 ; below 0 ; above 0
+[PASS] 1-CHI_D | S4 T: 230 of 230 inside 5..39 ; below 0 ; above 0
+[PASS] 1-CHI_D | S4 Y: 230 of 230 inside 6..40 ; below 0 ; above 0
+[PASS] 1-CHI_D | S4 Abc: 230 of 230 inside 1..40 ; below 0 ; above 0
+[PASS] 1-CHI_D | S4 Q<W: 230 of 230
+[PASS] 1-CHI_D | S4 W<E: 230 of 230
+[PASS] 1-CHI_D | S4 E<R: 230 of 230
+[PASS] 1-CHI_D | S4 R<T: 230 of 230
+[FAIL] 1-CHI_D | S4 T<Y: 229 of 230
+[PASS] 1-CHI_D | S4 Abc rule C notin x: 230 of 230
+[FAIL] 1-CHI_D | S4 chi_D accepts 229 of 230
+[PASS] 1-CHI_D | S5 Q: 230 of 230 inside 1..37 ; below 0 ; above 0
+[PASS] 1-CHI_D | S5 W: 230 of 230 inside 2..38 ; below 0 ; above 0
+[PASS] 1-CHI_D | S5 E: 230 of 230 inside 3..39 ; below 0 ; above 0
+[PASS] 1-CHI_D | S5 R: 230 of 230 inside 4..40 ; below 0 ; above 0
+[PASS] 1-CHI_D | S5 T: 230 of 230 inside 5..41 ; below 0 ; above 0
+[PASS] 1-CHI_D | S5 Y: 230 of 230 inside 6..42 ; below 0 ; above 0
+[PASS] 1-CHI_D | S5 Abc: 230 of 230 inside 1..42 ; below 0 ; above 0
+[PASS] 1-CHI_D | S5 Q<W: 230 of 230
+[PASS] 1-CHI_D | S5 W<E: 230 of 230
+[PASS] 1-CHI_D | S5 E<R: 230 of 230
+[PASS] 1-CHI_D | S5 R<T: 230 of 230
+[PASS] 1-CHI_D | S5 T<Y: 230 of 230
+[PASS] 1-CHI_D | S5 Abc rule C notin x: 230 of 230
+[PASS] 1-CHI_D | S5 chi_D accepts 230 of 230
+[PASS] 1-CHI_D | S6 Q: 147 of 147 inside 1..40 ; below 0 ; above 0
+[PASS] 1-CHI_D | S6 W: 147 of 147 inside 2..41 ; below 0 ; above 0
+[PASS] 1-CHI_D | S6 E: 147 of 147 inside 3..42 ; below 0 ; above 0
+[PASS] 1-CHI_D | S6 R: 147 of 147 inside 4..43 ; below 0 ; above 0
+[PASS] 1-CHI_D | S6 T: 147 of 147 inside 5..44 ; below 0 ; above 0
+[PASS] 1-CHI_D | S6 Y: 147 of 147 inside 6..45 ; below 0 ; above 0
+[PASS] 1-CHI_D | S6 Abc: 147 of 147 inside 1..45 ; below 0 ; above 0
+[PASS] 1-CHI_D | S6 Q<W: 147 of 147
+[PASS] 1-CHI_D | S6 W<E: 147 of 147
+[PASS] 1-CHI_D | S6 E<R: 147 of 147
+[PASS] 1-CHI_D | S6 R<T: 147 of 147
+[PASS] 1-CHI_D | S6 T<Y: 147 of 147
+[PASS] 1-CHI_D | S6 Abc rule C notin x: 147 of 147
+[PASS] 1-CHI_D | S6 chi_D accepts 147 of 147
+[PASS] 1-CHI_D | S7 Q: 354 of 354 inside 1..44 ; below 0 ; above 0
+[PASS] 1-CHI_D | S7 W: 354 of 354 inside 2..45 ; below 0 ; above 0
+[PASS] 1-CHI_D | S7 E: 354 of 354 inside 3..46 ; below 0 ; above 0
+[PASS] 1-CHI_D | S7 R: 354 of 354 inside 4..47 ; below 0 ; above 0
+[PASS] 1-CHI_D | S7 T: 354 of 354 inside 5..48 ; below 0 ; above 0
+[PASS] 1-CHI_D | S7 Y: 354 of 354 inside 6..49 ; below 0 ; above 0
+[PASS] 1-CHI_D | S7 Abc: 354 of 354 inside 1..49 ; below 0 ; above 0
+[PASS] 1-CHI_D | S7 Q<W: 354 of 354
+[PASS] 1-CHI_D | S7 W<E: 354 of 354
+[PASS] 1-CHI_D | S7 E<R: 354 of 354
+[PASS] 1-CHI_D | S7 R<T: 354 of 354
+[PASS] 1-CHI_D | S7 T<Y: 354 of 354
+[PASS] 1-CHI_D | S7 Abc rule C notin x: 354 of 354
+[PASS] 1-CHI_D | S7 chi_D accepts 354 of 354
+[PASS] 1-CHI_D | S8 Q: 384 of 384 inside 1..40 ; below 0 ; above 0
+[PASS] 1-CHI_D | S8 W: 384 of 384 inside 2..41 ; below 0 ; above 0
+[PASS] 1-CHI_D | S8 E: 384 of 384 inside 3..42 ; below 0 ; above 0
+[PASS] 1-CHI_D | S8 R: 384 of 384 inside 4..43 ; below 0 ; above 0
+[PASS] 1-CHI_D | S8 T: 384 of 384 inside 5..44 ; below 0 ; above 0
+[PASS] 1-CHI_D | S8 Y: 384 of 384 inside 6..45 ; below 0 ; above 0
+[PASS] 1-CHI_D | S8 Abc: 384 of 384 inside 1..45 ; below 0 ; above 0
+[PASS] 1-CHI_D | S8 Q<W: 384 of 384
+[PASS] 1-CHI_D | S8 W<E: 384 of 384
+[PASS] 1-CHI_D | S8 E<R: 384 of 384
+[PASS] 1-CHI_D | S8 R<T: 384 of 384
+[PASS] 1-CHI_D | S8 T<Y: 384 of 384
+[PASS] 1-CHI_D | S8 Abc rule C notin x: 384 of 384
+[PASS] 1-CHI_D | S8 chi_D accepts 384 of 384
+[PASS] 1-CHI_D | S9 Q: 549 of 549 inside 1..29 ; below 0 ; above 0
+[PASS] 1-CHI_D | S9 W: 549 of 549 inside 2..30 ; below 0 ; above 0
+[PASS] 1-CHI_D | S9 E: 549 of 549 inside 3..31 ; below 0 ; above 0
+[PASS] 1-CHI_D | S9 R: 549 of 549 inside 4..32 ; below 0 ; above 0
+[PASS] 1-CHI_D | S9 T: 549 of 549 inside 5..33 ; below 0 ; above 0
+[PASS] 1-CHI_D | S9 Y: 549 of 549 inside 6..34 ; below 0 ; above 0
+[PASS] 1-CHI_D | S9 Abc: 549 of 549 inside 1..10 ; below 0 ; above 0
+[PASS] 1-CHI_D | S9 Q<W: 549 of 549
+[PASS] 1-CHI_D | S9 W<E: 549 of 549
+[PASS] 1-CHI_D | S9 E<R: 549 of 549
+[PASS] 1-CHI_D | S9 R<T: 549 of 549
+[PASS] 1-CHI_D | S9 T<Y: 549 of 549
+[PASS] 1-CHI_D | S9 Abc rule C<=T: 549 of 549
+[PASS] 1-CHI_D | S9 chi_D accepts 549 of 549
+[PASS] 1-CHI_D | S10 Q: 221 of 221 inside 1..32 ; below 0 ; above 0
+[PASS] 1-CHI_D | S10 W: 221 of 221 inside 2..33 ; below 0 ; above 0
+[PASS] 1-CHI_D | S10 E: 221 of 221 inside 3..34 ; below 0 ; above 0
+[PASS] 1-CHI_D | S10 R: 221 of 221 inside 4..35 ; below 0 ; above 0
+[PASS] 1-CHI_D | S10 T: 221 of 221 inside 5..36 ; below 0 ; above 0
+[PASS] 1-CHI_D | S10 Y: 221 of 221 inside 6..37 ; below 0 ; above 0
+[PASS] 1-CHI_D | S10 Abc: 221 of 221 inside 1..8 ; below 0 ; above 0
+[PASS] 1-CHI_D | S10 Q<W: 221 of 221
+[PASS] 1-CHI_D | S10 W<E: 221 of 221
+[PASS] 1-CHI_D | S10 E<R: 221 of 221
+[PASS] 1-CHI_D | S10 R<T: 221 of 221
+[PASS] 1-CHI_D | S10 T<Y: 221 of 221
+[PASS] 1-CHI_D | S10 Abc rule C<=R: 221 of 221
+[PASS] 1-CHI_D | S10 chi_D accepts 221 of 221
+[PASS] 1-CHI_D | S11 Q: 1749 of 1749 inside 1..32 ; below 0 ; above 0
+[PASS] 1-CHI_D | S11 W: 1749 of 1749 inside 2..33 ; below 0 ; above 0
+[PASS] 1-CHI_D | S11 E: 1749 of 1749 inside 3..34 ; below 0 ; above 0
+[PASS] 1-CHI_D | S11 R: 1749 of 1749 inside 4..35 ; below 0 ; above 0
+[PASS] 1-CHI_D | S11 T: 1749 of 1749 inside 5..36 ; below 0 ; above 0
+[PASS] 1-CHI_D | S11 Y: 1749 of 1749 inside 6..37 ; below 0 ; above 0
+[PASS] 1-CHI_D | S11 Abc: 1749 of 1749 inside 1..7 ; below 0 ; above 0
+[PASS] 1-CHI_D | S11 Q<W: 1749 of 1749
+[PASS] 1-CHI_D | S11 W<E: 1749 of 1749
+[PASS] 1-CHI_D | S11 E<R: 1749 of 1749
+[PASS] 1-CHI_D | S11 R<T: 1749 of 1749
+[PASS] 1-CHI_D | S11 T<Y: 1749 of 1749
+[PASS] 1-CHI_D | S11 Abc rule C<=R: 1749 of 1749
+[PASS] 1-CHI_D | S11 chi_D accepts 1749 of 1749
+[FAIL] 1-CHI_D | ALL: chi_D accepts 4557 of 4558
+
+TOTAL: 284 checks, 281 PASS, 3 FAIL.

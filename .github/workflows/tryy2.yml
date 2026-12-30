@@ -1,0 +1,48 @@
+# Reruns the two tests on the 4,558 raw records and all external checkers, on GitHub's own server.
+name: tryy2
+on: push
+permissions:
+  contents: read
+jobs:
+  tryy2:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - name: fetch this commit   # SHA-256 object format: actions/checkout fails on it
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          H="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.extraheader=$H" clone -q --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"; test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: tools (pinned)
+        run: |
+          pip install -q numpy==2.5.3 openpyxl==3.1.5
+          mkdir ~/t && cd ~/t
+          curl -fsSLo lean.zip https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.zip
+          echo "8eceac177fe2e2828f71add0d458e6a91187ce6d4f67d0f0364061b9e3dca59b  lean.zip" | sha256sum -c
+          unzip -q lean.zip
+          get() { git init -q --object-format=sha1 $2; git -C $2 fetch -q --depth 1 https://github.com/$1/$2 $3; git -C $2 checkout -q FETCH_HEAD; }
+          get arminbiere cadical 601d873c26b9061c6f35a5a39d59a18ed175010e
+          get marijnheule drat-trim 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          get tanyongkiam cake_lpr 2f20b1486c7c22d9e78417c6e956004b3f0bf1f2
+          (cd cadical && ./configure && make -j4 >/dev/null)
+          (cd drat-trim && make drat-trim)
+          (cd cake_lpr && make cake_lpr)
+      - name: gate and external checkers
+        shell: bash
+        run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          {
+            echo "1c34fe27ab73b84abc271997a363c27f1a802dccbbef898e839700125f9131e8  Tryy/Tryy2/gate.sh" | sha256sum -c
+            bash Tryy/Tryy2/gate.sh Tryy/Tryy2
+            bash Tryy/Tryy2/external/check.sh "$PWD/tryy2-out"
+            diff -r -x accepted.lrat tryy2-out Tryy/Tryy2/external/out
+            echo "checker output identical byte for byte to external/out"
+            echo "cake_lpr on the committed certificate: $(~/t/cake_lpr/cake_lpr Tryy/Tryy2/external/out/accepted.cnf Tryy/Tryy2/external/out/accepted.lrat)" | tee cake.txt
+            grep -q 's VERIFIED UNSAT$' cake.txt
+          } 2>&1 | tee run.txt
+          { echo '```'; cat run.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: tryy2-machine-output, path: "run.txt\ntryy2-out" }
