@@ -1,0 +1,34 @@
+# Reruns everything and writes the certificate; GitHub signs it on the default branch.
+name: lock
+on: push
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - name: fetch this commit   # SHA-256 object format: actions/checkout fails on it
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          H="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.extraheader=$H" clone -q --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"; test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: python3 -I lock/gate.py static .
+      - run: pip install -q numpy==2.5.3 openpyxl==3.1.5 && bash claude_sources/install_tools.sh
+      - run: python3 -I lock/gate.py full . "$RUNNER_TEMP/CERTIFICATE.tsv" | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+      - uses: actions/upload-artifact@v4
+        with: { name: certificate, path: "${{ runner.temp }}/CERTIFICATE.tsv" }
+  sign:
+    needs: lock
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    permissions: { id-token: write, attestations: write, contents: read }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: certificate }
+      - uses: actions/attest-build-provenance@v2
+        with: { subject-path: CERTIFICATE.tsv }

@@ -1,0 +1,18 @@
+# Always runs in its version from the default branch, so a proposed change cannot switch it off. It executes nothing from the change.
+# In a file of its own: GitHub counts a skipped job as passed.
+name: guard
+on: pull_request_target
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - env: { TOKEN: "${{ github.token }}", BASE: "${{ github.event.pull_request.base.sha }}", HEAD: "${{ github.event.pull_request.head.sha }}", N: "${{ github.event.pull_request.number }}" }
+        run: |
+          H="http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "$H" clone -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" base; cd base
+          git -c "$H" fetch -q origin "refs/pull/$N/head"
+          git checkout -q "$BASE"; test "$(git rev-parse HEAD)" = "$BASE"; git cat-file -e "$HEAD^{commit}"
+          python3 -I lock/gate.py guard . "$BASE" "$HEAD" | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"

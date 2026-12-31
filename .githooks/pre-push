@@ -17,6 +17,7 @@ while read -r lref lsha rref rsha; do
   git archive "$lsha" | tar -x -C "$T"
   bash "$TOP/.githooks/qwerty" "$T" || { echo "pre-push: BLOCKED by the QWERTY hook on $rref" >&2; rc=1; }
   bash "$G" "$T" || { echo "pre-push: BLOCKED on $rref" >&2; rc=1; }
+  python3 -I "$TOP/lock/gate.py" static "$T" >&2 || { echo "pre-push: BLOCKED by the lock on $rref" >&2; rc=1; }
   rm -rf "$T"
 done
 [ $rc = 0 ] && echo "pre-push: $n ref(s) passed" >&2 || echo "pre-push: FAILED (override: git push --no-verify)" >&2

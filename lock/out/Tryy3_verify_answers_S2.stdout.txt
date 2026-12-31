@@ -1,0 +1,35 @@
+verify_answers.py
+sha256 data 9595ccdf2d6409610ac2874b3cdcfb15c8e23676483abdce955e964f3a2e3ffd
+
+[PASS] 0-ENGINE | |Delta| enumerated = 2,324,784 = C(37,6)
+[PASS] 0-ENGINE | implementation A == implementation B for all 328 data rows
+[PASS] 0-ENGINE | A and B agree on every 6-set of Delta (rank formula == brute-force position)
+
+[FAIL] 1-CHI_D | chi_D accepts 328 of 328 data rows
+[PASS] 1-CHI_D | chi_D accepts 16,273,488 points of the space = 7*C(37,6)
+[PASS] 1-CHI_D | chi_D rejects (5,9,9,21,22,28,1)
+
+[FAIL] 2-CONTINUE | row 328 = (2, 16, 23, 32, 34, 36, 8), z_A = 13,255,256, z_B = 13,255,256, claimed 2,249,807
+[FAIL] 2-CONTINUE | row 329: z=13,255,257 -> A:(3, 16, 23, 32, 34, 36, 2) B:(3, 16, 23, 32, 34, 36, 2) claimed (5, 9, 12, 21, 22, 28, 2); chi_D=1
+[FAIL] 2-CONTINUE | row 330: z=13,255,258 -> A:(3, 16, 23, 32, 34, 36, 3) B:(3, 16, 23, 32, 34, 36, 3) claimed (5, 9, 12, 21, 22, 28, 3); chi_D=1
+[FAIL] 2-CONTINUE | row 331: z=13,255,259 -> A:(3, 16, 23, 32, 34, 36, 4) B:(3, 16, 23, 32, 34, 36, 4) claimed (5, 9, 12, 21, 22, 28, 4); chi_D=1
+[FAIL] 2-CONTINUE | row 332: z=13,255,260 -> A:(3, 16, 23, 32, 34, 36, 5) B:(3, 16, 23, 32, 34, 36, 5) claimed (5, 9, 12, 21, 22, 28, 5); chi_D=1
+[FAIL] 2-CONTINUE | row 333: z=13,255,261 -> A:(3, 16, 23, 32, 34, 36, 6) B:(3, 16, 23, 32, 34, 36, 6) claimed (5, 9, 12, 21, 22, 28, 6); chi_D=1
+[FAIL] 2-CONTINUE | row 334: z=13,255,262 -> A:(3, 16, 23, 32, 34, 36, 7) B:(3, 16, 23, 32, 34, 36, 7) claimed (5, 9, 12, 21, 22, 28, 7); chi_D=1
+[FAIL] 2-CONTINUE | row 335: z=13,255,263 -> A:(4, 16, 23, 32, 34, 36, 1) B:(4, 16, 23, 32, 34, 36, 1) claimed (6, 9, 12, 21, 22, 28, 1); chi_D=1
+[FAIL] 2-CONTINUE | row 336: z=13,255,264 -> A:(4, 16, 23, 32, 34, 36, 2) B:(4, 16, 23, 32, 34, 36, 2) claimed (6, 9, 12, 21, 22, 28, 2); chi_D=1
+[FAIL] 2-CONTINUE | row 337: z=13,255,265 -> A:(4, 16, 23, 32, 34, 36, 3) B:(4, 16, 23, 32, 34, 36, 3) claimed (6, 9, 12, 21, 22, 28, 3); chi_D=1
+[FAIL] 2-CONTINUE | row 338: z=13,255,266 -> A:(4, 16, 23, 32, 34, 36, 4) B:(4, 16, 23, 32, 34, 36, 4) claimed (6, 9, 12, 21, 22, 28, 4); chi_D=1
+[FAIL] 2-CONTINUE | row 339: z=13,255,267 -> A:(4, 16, 23, 32, 34, 36, 5) B:(4, 16, 23, 32, 34, 36, 5) claimed (6, 9, 12, 21, 22, 28, 5); chi_D=1
+[FAIL] 2-CONTINUE | row 340: z=13,255,268 -> A:(4, 16, 23, 32, 34, 36, 6) B:(4, 16, 23, 32, 34, 36, 6) claimed (6, 9, 12, 21, 22, 28, 6); chi_D=1
+[FAIL] 2-CONTINUE | row 341: z=13,255,269 -> A:(4, 16, 23, 32, 34, 36, 7) B:(4, 16, 23, 32, 34, 36, 7) claimed (6, 9, 12, 21, 22, 28, 7); chi_D=1
+[FAIL] 2-CONTINUE | row 342: z=13,255,270 -> A:(5, 16, 23, 32, 34, 36, 1) B:(5, 16, 23, 32, 34, 36, 1) claimed (7, 9, 12, 21, 22, 28, 1); chi_D=1
+[FAIL] 3-LOOP | loop "z += 1; decode(z)" from z(328) reproduces the table of answer 2 (14 rows)
+[FAIL] 6-SORT | within-row sort Q<W<E<R<T<Y holds in 328 of 328 rows
+[FAIL] 6-SORT | continuing in increasing z order from row 328 gives the table of answer 2
+
+[FAIL] 4-SIEVE | c in A holds in 1 of 328 rows (claimed 57)
+[PASS] 4-SIEVE | D6 (c equals at most one of Q..Y) holds in 328 of 328 rows
+[PASS] 4-SIEVE | sum(slack(A)) over all rows = [31] (claimed always 31)
+[PASS] 4-SIEVE | sum(slack(A)) == 31 for every 6-set of Delta
+[PASS] 4-SIEVE | sum(gaps(A)) == 36 for every 6-set of Delta

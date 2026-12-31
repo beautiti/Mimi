@@ -1,0 +1,18 @@
+# engine	folder	file	arguments	expected output
+py	Tryy	verify_answers.py	input/ALL.csv	Tryy/output/ALL.stdout.txt
+py	Tryy	verify_answers.py	input/S1.csv	Tryy/output/S1.stdout.txt
+py	Tryy	verify_answers.py	input/S2.csv	Tryy/output/S2.stdout.txt
+py	Tryy	verify_answers.py	input/S3.csv	Tryy/output/S3.stdout.txt
+py	Tryy	verify_answers.py	input/S4.csv	Tryy/output/S4.stdout.txt
+py	Tryy	verify_answers.py	input/S5.csv	Tryy/output/S5.stdout.txt
+py	Tryy	verify_answers.py	input/S6.csv	Tryy/output/S6.stdout.txt
+py	Tryy	verify_answers.py	input/S7.csv	Tryy/output/S7.stdout.txt
+py	Tryy	verify_answers.py	input/S8.csv	Tryy/output/S8.stdout.txt
+py	Tryy	verify_answers.py	input/S9.csv	Tryy/output/S9.stdout.txt
+py	Tryy	verify_answers.py	input/S10.csv	Tryy/output/S10.stdout.txt
+py	Tryy	verify_answers.py	input/S11.csv	Tryy/output/S11.stdout.txt
+py	Tryy	verify_answers.py	input/table7_sorted.csv	Tryy/output/table7_sorted.stdout.txt
+py	Tryy/Tryy3	verify_answers.py	../input/S2.csv	lock/out/Tryy3_verify_answers_S2.stdout.txt
+py	Tryy/Tryy3	chi_D.py	--file ../input/ALL.csv	lock/out/Tryy3_chi_D_ALL.stdout.txt
+py	claude_sources	forb_cnf.py	6 16	Asa’s/forb.cnf
+lrat	Asa’s	forb.cnf	forb.lrat	-

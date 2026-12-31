@@ -12,4 +12,5 @@ git archive "$tree" | tar -x -C "$T"
 echo "pre-commit: gating index tree $tree" >&2
 bash "$TOP/.githooks/qwerty" "$T" || { echo "pre-commit: BLOCKED by the QWERTY hook" >&2; exit 1; }
 bash "$G" "$T" fast || { echo "pre-commit: BLOCKED (override: git commit --no-verify)" >&2; exit 1; }
+python3 -I "$TOP/lock/gate.py" static "$T" >&2 || { echo "pre-commit: BLOCKED by the lock" >&2; exit 1; }
 echo "pre-commit: passed" >&2
