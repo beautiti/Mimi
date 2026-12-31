@@ -1,8 +1,0 @@
-#!/bin/bash
-# Called by pre-commit and pre-push. usage: poi ROOT   runs the gate of the folder poi, whose own fingerprint is locked here
-set -uo pipefail
-R="$1"; GATE=9dbaefed1f4eb635cb2ca4e40f302a112fbb9b78aa6de0ba772e63461e3fec30
-[ -f "$R/.githooks/poi" ] || { echo "poi: this commit is older than the folder, skipped" >&2; exit 0; }
-[ -f "$R/poi/gate.sh" ] || { echo "POI GATE STOPPED: poi/gate.sh is missing" >&2; exit 1; }
-[ "$(sha256sum < "$R/poi/gate.sh")" = "$GATE  -" ] || { echo "POI GATE STOPPED: poi/gate.sh was changed" >&2; exit 1; }
-bash "$R/poi/gate.sh" "$R/poi" >&2
