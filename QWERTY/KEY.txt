@@ -1,0 +1,5 @@
+file          jspreadsheet.xlsx
+size          236785 bytes
+SHA-256       92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a
+git blob      cd3e22b4e72c5bf6d070eea1030786a122d5293d   (repository mor)
+first commit  e7abe80d723f1d1858ef8b56f302cec069bc0141   (repository mor)

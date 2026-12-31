@@ -10,6 +10,7 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 tree=$(git write-tree) || { echo "pre-commit: unmerged index" >&2; exit 1; }
 git archive "$tree" | tar -x -C "$T"
 echo "pre-commit: gating index tree $tree" >&2
+bash "$TOP/.githooks/qwerty" "$T" || { echo "pre-commit: BLOCKED by the QWERTY hook" >&2; exit 1; }
 bash "$TOP/.githooks/poi" "$T" || { echo "pre-commit: BLOCKED by the poi gate" >&2; exit 1; }
 bash "$G" "$T" fast || { echo "pre-commit: BLOCKED (override: git commit --no-verify)" >&2; exit 1; }
 echo "pre-commit: passed" >&2

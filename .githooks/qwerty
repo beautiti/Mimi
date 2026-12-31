@@ -1,0 +1,13 @@
+#!/bin/bash
+# Called by pre-commit and pre-push. usage: qwerty ROOT
+# The folder QWERTY holds exactly two files, the data file and its key, both unchanged. Anything else blocks.
+set -uo pipefail
+stop() { echo "QWERTY HOOK STOPPED: $1" >&2; exit 1; }
+[ -f "$1/.githooks/qwerty" ] || { echo "qwerty: this commit is older than the hook, skipped" >&2; exit 0; }
+cd "$1/QWERTY" 2>/dev/null || stop "the folder is missing"
+[ -f jspreadsheet.xlsx ] || stop "the file is missing"
+[ -f KEY.txt ] || stop "the key is missing"
+[ "$(find . -mindepth 1 | wc -l)" = 2 ] || stop "there is something else in the folder"
+[ "$(sha256sum < jspreadsheet.xlsx)" = "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a  -" ] || stop "the file was changed"
+[ "$(sha256sum < KEY.txt)" = "7478ad6cb97cad35c77fcd3d5aca3cd1f670cd7fde638c07e489c7cb60a3d3f8  -" ] || stop "the key was changed"
+echo "QWERTY HOOK PASSED: jspreadsheet.xlsx 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a" >&2
