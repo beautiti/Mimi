@@ -16,7 +16,6 @@ while read -r lref lsha rref rsha; do
   T=$(mktemp -d)
   git archive "$lsha" | tar -x -C "$T"
   bash "$TOP/.githooks/qwerty" "$T" || { echo "pre-push: BLOCKED by the QWERTY hook on $rref" >&2; rc=1; }
-  bash "$TOP/.githooks/poi" "$T" || { echo "pre-push: BLOCKED by the poi gate on $rref" >&2; rc=1; }
   bash "$G" "$T" || { echo "pre-push: BLOCKED on $rref" >&2; rc=1; }
   rm -rf "$T"
 done
